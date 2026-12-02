@@ -1,37 +1,59 @@
+
 <!DOCTYPE html>
 <html>
-<head><link rel="stylesheet" href="style.css"></head>
+<head>
+    <link rel="stylesheet" href="style.css">
+</head>
 <body>
-  
+
 <div class="container">
-<h2><img src="logo.svg" width="30" alt="Logo">Atendimento</h2>
+    <h2>
+        <img src="logo.svg" width="30" alt="Logo">
+        Atendimento
+    </h2>
 
-<input id="nome" placeholder="Nome">
-<input id="cpf" placeholder="CPF">
+    <input id="nome" placeholder="Nome">
+    <input id="cpf" placeholder="CPF">
 
-<select id="tipo">
-  <option>Convenio</option>
-  <option>Particular</option>
-</select>
+    <select id="tipo">
+        <option>Convenio</option>
+        <option>Particular</option>
+    </select>
 
-<input type="file" id="foto">
+    <input type="file" id="foto">
 
-<button onclick="cadastrar()">Cadastrar</button>
+    <button onclick="cadastrar()">Cadastrar</button>
 </div>
 
 <script>
-function cadastrar(){
- fetch("http://localhost:3000/atendimento",{
-  method:"POST",
-  headers:{"Content-Type":"application/json"},
-  body: JSON.stringify({
-    nome: nome.value,
-    cpf: cpf.value,
-    tipo: tipo.value
-  })
- });
- alert("Paciente enviado para triagem");
+const API_URL = "https://projeto-sentinela-api.onrender.com";
+
+async function cadastrar() {
+    try {
+        const resposta = await fetch(`${API_URL}/atendimento`, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                nome: document.getElementById("nome").value,
+                cpf: document.getElementById("cpf").value,
+                tipo: document.getElementById("tipo").value
+            })
+        });
+
+        if (!resposta.ok) {
+            throw new Error("Erro ao cadastrar paciente");
+        }
+
+        alert("Paciente enviado para triagem!");
+
+    } catch (erro) {
+        console.error(erro);
+        alert("Não foi possível conectar ao servidor.");
+    }
 }
 </script>
+
 </body>
 </html>
