@@ -9,17 +9,19 @@ const app = express();
 app.use(express.json());
 app.use(cors());
 
-app.use(express.static(path.join(__dirname, "../frontend")));
+app.use(express.static(path.join(__dirname, "frontend")));
 
 const DB_FILE = path.join(__dirname, "db.json");
 
+// BANCO DE DADOS
 function readDB() {
   if (!fs.existsSync(DB_FILE)) {
     return {
       usuarios: [],
       pacientes: [],
       triagens: [],
-      consultas: []
+      consultas: [],
+      estoque: []
     };
   }
 
@@ -29,6 +31,7 @@ function readDB() {
   db.pacientes = db.pacientes || [];
   db.triagens = db.triagens || [];
   db.consultas = db.consultas || [];
+  db.estoque = db.estoque || [];
 
   return db;
 }
@@ -36,6 +39,14 @@ function readDB() {
 function writeDB(data) {
   fs.writeFileSync(DB_FILE, JSON.stringify(data, null, 2));
 }
+
+// STATUS DA API
+app.get("/", (req, res) => {
+  res.json({
+    status: "online",
+    mensagem: "API Hospital Pro funcionando!"
+  });
+});
 
 // LOGIN
 app.post("/login", (req, res) => {
@@ -68,7 +79,7 @@ app.post("/usuarios", (req, res) => {
     !usuario.trim() ||
     typeof senha !== "string" ||
     !senha.trim() ||
-    !["atendimento", "triagem", "medico"].includes(tipo)
+    !["atendimento", "triagem", "medico", "almoxarifado"].includes(tipo)
   ) {
     return res.status(400).json({
       erro: "Preencha o usuário, a senha e selecione um setor válido."
@@ -118,7 +129,6 @@ app.get("/usuarios", (req, res) => {
   res.json(usuarios);
 });
 
-
 // ATENDIMENTO
 app.post("/atendimento", (req, res) => {
   const db = readDB();
@@ -132,19 +142,20 @@ app.post("/atendimento", (req, res) => {
     createdAt: new Date()
   };
 
-  // LISTAR PACIENTES
-app.get("/pacientes", (req, res) => {
-  const db = readDB();
-  res.json(db.pacientes);
-});
-
   db.pacientes.push(paciente);
   writeDB(db);
 
   res.status(201).json(paciente);
 });
 
+// LISTAR PACIENTES
+app.get("/pacientes", (req, res) => {
+  const db = readDB();
+  res.json(db.pacientes);
+});
+
 // TRIAGEM
+// Classificação demonstrativa para o projeto escolar.
 app.post("/triagem", (req, res) => {
   const db = readDB();
 
@@ -231,8 +242,9 @@ app.get("/medicacoes", (req, res) => {
   res.json(medicacoes);
 });
 
-
-/* CHAMADA ATUAL E HISTÓRICO DA TV */
+/* =====================================
+   PAINEL DE CHAMADAS DA TV
+===================================== */
 
 app.post("/tv/chamar", (req, res) => {
   const { localTipo, localNumero, paciente } = req.body;
@@ -268,6 +280,7 @@ app.post("/tv/chamar", (req, res) => {
   });
 });
 
+// CONSULTAR CHAMADAS DA TV
 app.get("/tv/chamada", (req, res) => {
   const db = readDB();
 
@@ -277,7 +290,137 @@ app.get("/tv/chamada", (req, res) => {
   });
 });
 
-// START
+/* =====================================
+   ALMOXARIFADO - CONTROLE DE ESTOQUE
+===================================== */
+
+// LISTAR ESTOQUE
+app.get("/estoque", (req, res) => {
+  const db = readDB();
+  res.json(db.estoque);
+});
+
+// CADASTRAR MEDICAMENTO
+app.post("/estoque", (req, res) => {
+  const { nome, quantidade, unidade, categoria } = req.body;
+  const qtd = Number(quantidade);
+
+  if (
+    typeof nome !== "string" ||
+    !nome.trim() ||
+    !Number.isSafeInteger(qtd) ||
+    qtd <= 0
+  ) {
+    return res.status(400).json({
+      erro: "Nome ou quantidade inválida."
+    });
+  }
+
+  const db = readDB();
+
+  const existe = db.estoque.some(m =>
+    m.nome.toLowerCase() === nome.trim().toLowerCase()
+  );
+
+  if (existe) {
+    return res.status(409).json({
+      erro: "Medicamento já cadastrado. Utilize a reposição."
+    });
+  }
+
+  const medicamento = {
+    id: Date.now(),
+    nome: nome.trim(),
+    quantidade: qtd,
+    unidade: unidade || "unidades",
+    categoria: categoria || "geral",
+    createdAt: new Date().toISOString()
+  };
+
+  db.estoque.push(medicamento);
+  writeDB(db);
+
+  res.status(201).json({
+    mensagem: "Medicamento cadastrado com sucesso!",
+    medicamento
+  });
+});
+
+// ATUALIZAR QUANTIDADE DO ESTOQUE
+app.patch("/estoque/:id", (req, res) => {
+  const db = readDB();
+
+  const medicamento = db.estoque.find(
+    m => String(m.id) === req.params.id
+  );
+
+  if (!medicamento) {
+    return res.status(404).json({
+      erro: "Medicamento não encontrado."
+    });
+  }
+
+  const quantidade = Number(req.body.quantidade);
+
+  if (!Number.isSafeInteger(quantidade)) {
+    return res.status(400).json({
+      erro: "Quantidade inválida."
+    });
+  }
+
+  const novoTotal = medicamento.quantidade + quantidade;
+
+  if (novoTotal < 0 || !Number.isSafeInteger(novoTotal)) {
+    return res.status(400).json({
+      erro: "Quantidade final inválida."
+    });
+  }
+
+  medicamento.quantidade = novoTotal;
+
+  writeDB(db);
+
+  res.json({
+    mensagem: "Estoque atualizado com sucesso!",
+    medicamento
+  });
+});
+
+// REMOVER MEDICAMENTO
+app.delete("/estoque/:id", (req, res) => {
+  const db = readDB();
+
+  const index = db.estoque.findIndex(
+    m => String(m.id) === req.params.id
+  );
+
+  if (index === -1) {
+    return res.status(404).json({
+      erro: "Medicamento não encontrado."
+    });
+  }
+
+  db.estoque.splice(index, 1);
+  writeDB(db);
+
+  res.json({
+    mensagem: "Medicamento removido com sucesso!"
+  });
+});
+
+// TRATAMENTO DE ERROS
+app.use((erro, req, res, next) => {
+  console.error(erro);
+
+  res.status(500).json({
+    erro: "Erro interno do servidor."
+  });
+});
+
+/* =====================================
+   INICIALIZAÇÃO DO SERVIDOR NO RENDER
+===================================== */
+
 const PORT = process.env.PORT || 3000;
 
 app.listen(PORT, "0.0.0.0", () => {
