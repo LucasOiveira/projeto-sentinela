@@ -67,6 +67,7 @@
     </div>
 
     <script>
+        const API_URL = "https://projeto-sentinela-api.onrender.com";
         const form = document.getElementById("formUsuario");
 
         form.addEventListener("submit", async function(e) {
@@ -77,7 +78,7 @@
             const tipo = document.getElementById("tipo").value;
 
             try {
-                const resposta = await fetch("/usuarios", {
+                const resposta = await fetch(`${API_URL}/usuarios`, {
                     method: "POST",
                     headers: {
                         "Content-Type": "application/json"
@@ -111,7 +112,7 @@
             const lista = document.getElementById("listaUsuarios");
 
             try {
-                const resposta = await fetch("/usuarios");
+                const resposta = await fetch(`${API_URL}/usuarios`);
 
                 if (!resposta.ok) {
                     throw new Error("Erro HTTP " + resposta.status);
