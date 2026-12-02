@@ -118,6 +118,7 @@ app.get("/usuarios", (req, res) => {
   res.json(usuarios);
 });
 
+
 // ATENDIMENTO
 app.post("/atendimento", (req, res) => {
   const db = readDB();
@@ -130,6 +131,12 @@ app.post("/atendimento", (req, res) => {
     status: "triagem",
     createdAt: new Date()
   };
+
+  // LISTAR PACIENTES
+app.get("/pacientes", (req, res) => {
+  const db = readDB();
+  res.json(db.pacientes);
+});
 
   db.pacientes.push(paciente);
   writeDB(db);
