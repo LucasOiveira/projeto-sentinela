@@ -1,9 +1,14 @@
+
+
+
+
+
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Almoxerifado</title>
+    <title>Almoxarifado</title>
 </head>
 <body>
     
@@ -12,12 +17,12 @@
         <div class="nav-brand">
             <div class="logo-icon">📦</div>
             <div>
-                <h1>Hospital pro - Almoxerifado</h1>
-                <span>Grstão de entrada e controle de estoque</span>
+                <h1>Hospital pro - Almoxarifado</h1>
+                <span>Gestão de entrada e controle de estoque</span>
             </div>
         </div>
         <div class="nav-user">
-            <span class="user-pill" id="nomeUsuario">📦 Almoxerifado</span>
+            <span class="user-pill" id="nomeUsuario">📦 Almoxarifado</span>
             <a href="index.html" class="btn-nav">🚪 Sair</a>
         </div>
      </header>
@@ -33,13 +38,13 @@
           <div class="stats-nar">
             <div class="stat-card">
                 <div class="stat-icon purple">📦</div>
-            </div>
+            <div>
             <div class="stat-value" id="statItens">-</div>
             <div class="stat-label">Tipos Cadastrados</div>
+            </div>
           </div>
-     </div>
      <div class="stat-card">
-        <div class="stat-ion green">🟢</div>
+        <div class="stat-icon green">🟢</div>
         <div>
         <div class="stat-value" id="statOk">-</div>
         <div class="stat-label">Estoque Normal</div>
@@ -49,7 +54,7 @@
         <div class="stat-icon orange">⚠️</div>
         <div>
             <div class="stat-value" id="statBaixo">-</div>
-            <div class="stat-label">Estoque Baixo (Menor que 10 )</div>
+            <div class="stat-label">Estoque Baixo (Até 10)</div>
         </div>
      </div>
      <div class="stat-card">
@@ -60,6 +65,7 @@
         </div>
      </div>
 
+     </div>
      <!-- MAIN GRID -->
       <div class="main-grid">
 
@@ -172,7 +178,7 @@
                 <div class="card-body">
 
                     <div class="search-bar">
-                        <input type="text" class="search-input" id="buscaMed" placeholder="🔍 Buscar medicamento..." oninput="FiltrarTabela()">
+                        <input type="text" class="search-input" id="buscaMed" placeholder="🔍 Buscar medicamento..." oninput="filtrarTabela()">
                     </div>
 
                     <div class="Filtrar-chips" id="filtrarchips">
@@ -192,7 +198,7 @@
                             </thead>
                             <tbody id="tabelaEstoque">
                                 <tr>
-                                    <td colspan="s">
+                                    <td colspan="5">
                                         <div class="empty-state">
                                             <div class="empty-icon">⏳</div>
                                             <p>Carregando...</p>
@@ -215,16 +221,16 @@
             <div class="modal-title">✏️ Editar Estoque</div>
             <div class="form-group">
                 <label id="modalMedNome" style="font-size: 15px;
-                color: var(--dark); margin-bottom: 12px; display: block;">
+                color: var(--texto); margin-bottom: 12px; display: block;">
                 </label>
                 <label> Quantidade a adicionar (negativo para remover):</label>
                 <input type="number" id="modalQtd" class="form-control"
                 value="10">
             </div>
             <div class="modal-actions">
-                <button class="btn-sm btn secondary" style="padding: 11px;"
+                <button class="btn-sm btn-secondary" style="padding: 11px;"
                 onclick="fecharModal()">Cancelar</button>
-                <button class="btn-sm btn-sucess"
+                <button class="btn-sm btn-success"
                 style="padding: 11px; flex: 2;" onclick="confirmarEdicao()">
             ✅ Confirmar</button>
             </div>
@@ -234,7 +240,7 @@
        <div id="toast" class="toast"></div>
 
        <script>
-           const API_URL = "https://projeto-sentinela-api.onrender.com";
+const API_URL = "https://projeto-sentinela-api.onrender.com";
 // _________________________
 // ESTADO GLOBAL
 // _________________________
@@ -285,9 +291,14 @@ function setTab(tab) {
 
 // CARREGAR ESTOQUE
 function carregarEstoque() {
-    fetch("/estoque")
-        .then(r => r.json())
+    fetch(`${API_URL}/estoque`)
+        .then(async r => {
+            const data = await r.json();
+            if (!r.ok) throw new Error(data.erro || "Erro na API");
+            return data;
+        })
         .then(data => {
+            if (!Array.isArray(data)) throw new Error("Estoque inválido");
             estoqueGlobal = data;
 
             atualizarStats(data);
@@ -417,42 +428,28 @@ function renderizarTabela(data) {
         return;
     }
 
-    tbody.innerHTML = data.map(m => `
-        <tr>
-            <td>
-                <div class="med-name">${m.nome}</div>
-            </td>
-
-            <td>
-                <div class="med-cat">${m.categoria || "_"}</div>
-            </td>
-
-            <td>
-                <span class="stock-badge ${getStockClass(m.quantidade)}">
-                    ${getStockIcon(m.quantidade)}
-                    ${m.quantidade}
-                </span>
-            </td>
-
-            <td style="color:var(--texto-secundario);font-size:13px">
-                ${m.unidade || "_"}
-            </td>
-
-            <td>
-                <div class="action-row">
-                    <button class="btn-sm btn-success"
-                        onclick="abrirModalEditar(${m.id}, '${m.nome.replace(/'/g, "\\'")}', ${m.quantidade})">
-                        ✏️ Editar
-                    </button>
-
-                    <button class="btn-sm btn-danger-sm"
-                        onclick="removerMedicamento(${m.id}, '${m.nome.replace(/'/g, "\\'")}')">
-                        🗑️
-                    </button>
-                </div>
-            </td>
-        </tr>
-    `).join("");
+    tbody.replaceChildren();
+    data.forEach(m => {
+        const tr = tbody.insertRow();
+        tr.insertCell().textContent = m.nome;
+        tr.insertCell().textContent = m.categoria || "—";
+        const badge = document.createElement("span");
+        badge.className = `stock-badge ${getStockClass(m.quantidade)}`;
+        badge.textContent = `${getStockIcon(m.quantidade)} ${m.quantidade}`;
+        tr.insertCell().appendChild(badge);
+        tr.insertCell().textContent = m.unidade || "—";
+        const actions = tr.insertCell();
+        actions.className = "action-row";
+        const editar = document.createElement("button");
+        editar.className = "btn-sm btn-success";
+        editar.textContent = "✏️ Editar";
+        editar.onclick = () => abrirModalEditar(m.id, m.nome, m.quantidade);
+        const remover = document.createElement("button");
+        remover.className = "btn-sm btn-danger-sm";
+        remover.textContent = "🗑️";
+        remover.onclick = () => removerMedicamento(m.id, m.nome);
+        actions.append(editar, remover);
+    });
 }
 
 // DAR ENTRADA (NOVO)
@@ -472,7 +469,7 @@ function darEntrada() {
         return;
     }
 
-    fetch("/estoque", {
+    fetch(`${API_URL}/estoque`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -482,7 +479,11 @@ function darEntrada() {
             categoria
         })
     })
-    .then(r => r.json())
+    .then(async r => {
+            const data = await r.json();
+            if (!r.ok) throw new Error(data.erro || "Erro na API");
+            return data;
+        })
     .then(data => {
         if (data.erro) {
             showToast("❌ " + data.erro, "error");
@@ -545,12 +546,16 @@ function reporEstoque() {
         return;
     }
 
-    fetch(`/estoque/${id}`, {
+    fetch(`${API_URL}/estoque/${id}`, {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ quantidade: qtd })
     })
-    .then(r => r.json())
+    .then(async r => {
+            const data = await r.json();
+            if (!r.ok) throw new Error(data.erro || "Erro na API");
+            return data;
+        })
     .then(data => {
         if (data.erro) {
             showToast("❌ " + data.erro, "error");
@@ -610,12 +615,16 @@ function confirmarEdicao() {
         return;
     }
 
-    fetch(`/estoque/${editandoId}`, {
+    fetch(`${API_URL}/estoque/${editandoId}`, {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ quantidade: qtd })
     })
-    .then(r => r.json())
+    .then(async r => {
+            const data = await r.json();
+            if (!r.ok) throw new Error(data.erro || "Erro na API");
+            return data;
+        })
     .then(data => {
         if (data.erro) {
             showToast("❌ " + data.erro, "error");
@@ -643,8 +652,12 @@ function removerMedicamento(id, nome) {
         `Tem certeza que deseja REMOVER "${nome}" do estoque? Esta ação não pode ser desfeita.`
     )) return;
 
-    fetch(`/estoque/${id}`, { method: "DELETE" })
-        .then(r => r.json())
+    fetch(`${API_URL}/estoque/${id}`, { method: "DELETE" })
+        .then(async r => {
+            const data = await r.json();
+            if (!r.ok) throw new Error(data.erro || "Erro na API");
+            return data;
+        })
         .then(data => {
             if (data.erro) {
                 showToast("❌ " + data.erro, "error");
@@ -677,24 +690,17 @@ function renderizarHistorico() {
         return;
     }
 
-    div.innerHTML = historicoEntradas.slice(0, 15).map(h => `
-        <div class="hist-item">
-            <div class="hist-icon entrada">
-                ${h.tipo === "reposicao" ? "📦" : "🕹️"}
-            </div>
-
-            <div class="hist-med">${h.nome}</div>
-
-            <div class="hist-sub">
-                🕐 ${h.hora} * ${h.responsavel} *
-                ${h.tipo === "reposicao" ? "Reposição" : "Novo cadastro"}
-            </div>
-
-            <div class="hist-qty-pos">
-                +${h.qtd} ${h.unidade}
-            </div>
-        </div>
-    `).join("");
+    div.replaceChildren();
+    historicoEntradas.slice(0, 15).forEach(h => {
+        const item = document.createElement("div");
+        item.className = "hist-item";
+        const nome = document.createElement("strong");
+        nome.textContent = h.nome;
+        const detalhe = document.createElement("div");
+        detalhe.textContent = `${h.hora} • ${h.responsavel} • +${h.qtd} ${h.unidade}`;
+        item.append(nome, detalhe);
+        div.appendChild(item);
+    });
 }
 
 // FECHAR MODAL AO CLICAR FORA
@@ -1234,6 +1240,31 @@ body {
 }
 
 
-      </style>
+      
+.modal-overlay { display:none; position:fixed; inset:0; background:#0006; z-index:100; align-items:center; justify-content:center; padding:16px; }
+.modal-overlay.open { display:flex; }
+.modal-box { background:white; border-radius:14px; padding:24px; width:min(420px,100%); }
+.modal-title { font-weight:bold; margin-bottom:20px; }
+.modal-actions,.action-row { display:flex; gap:8px; justify-content:flex-end; }
+.btn-success { background:var(--verde-claro); color:var(--verde); }
+.btn-danger-sm { background:var(--vermelho-claro); color:var(--vermelho); }
+.estoque-table { width:100%; border-collapse:collapse; font-size:13px; }
+.estoque-table th,.estoque-table td { padding:12px 8px; border-bottom:1px solid var(--borda); text-align:left; }
+.Filtrar-chips { display:flex; flex-wrap:wrap; gap:8px; margin:16px 0; }
+.chip { padding:7px 12px; border-radius:20px; background:var(--azul-claro); cursor:pointer; }
+.chip.active { background:var(--azul-principal); color:white; }
+.stock-badge { white-space:nowrap; font-weight:bold; }
+.empty-state { text-align:center; padding:24px; color:var(--texto-secundario); }
+.hist-item { padding:12px 0; border-bottom:1px solid var(--borda); }
+.toast { display:none; position:fixed; bottom:20px; right:20px; padding:15px; border-radius:8px; color:white; background:var(--azul-principal); z-index:110; }
+.toast.show { display:block; }
+.toast-error { background:var(--vermelho); }
+.toast-success { background:var(--verde); }
+.toast-warning { background:var(--laranja); }
+</style>
 </body>
 </html>
+
+
+
+
