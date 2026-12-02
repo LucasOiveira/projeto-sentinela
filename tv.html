@@ -446,15 +446,19 @@ body {
             </div>
         </div>
      </div>
-     <script>
 
+<script>
+const API_URL = "https://projeto-sentinela-api.onrender.com";
 
 let ultimoId = null;
 
 async function atualizar() {
   try {
-    const resposta = await fetch("/tv/chamada");
-    if (!resposta.ok) throw new Error("Erro ao consultar chamada");
+    const resposta = await fetch(`${API_URL}/tv/chamada`);
+
+    if (!resposta.ok) {
+      throw new Error("Erro ao consultar chamada");
+    }
 
     const data = await resposta.json();
     const chamada = data.chamada;
@@ -485,8 +489,10 @@ async function atualizar() {
 
     historico.slice(0, 4).forEach(h => {
       const li = document.createElement("li");
+
       li.textContent =
-        `${h.localTipo || "GUICHÊ"} ${h.localNumero || "01"} - ${h.paciente}`;
+        `${h.localTipo || "GUICHÊ"} ${h.localNumero || "01"} - ${h.paciente || ""}`;
+
       lista.appendChild(li);
     });
 
@@ -497,8 +503,7 @@ async function atualizar() {
 
 atualizar();
 setInterval(atualizar, 2000);
+</script>
 
-
-     </script>
 </body>
 </html>
