@@ -8,25 +8,33 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hospital Pro | Painel de chamadas</title>
 
+
 <style>
 
 /* =========================================
-   HOSPITAL PRO - BLACK & GOLD
+   HOSPITAL PRO - BLACK & GOLD VIBRANT
    PAINEL DIGITAL DE CHAMADAS
+   PROJETO SENTINELA
 ========================================= */
 
 :root {
-    --fundo: #0c0c0e;
-    --painel: #18181c;
-    --dourado: #d4af37;
-    --champagne: #f1d78a;
-    --texto: #f5f5f5;
-    --secundario: #a5a5ae;
-    --borda: #514329;
+    --fundo: #080808;
+    --painel: #141414;
+    --dourado: #ffcc00;
+    --champagne: #ffe066;
+    --texto: #ffffff;
+    --secundario: #cccccc;
+    --borda: #806600;
+    --verde: #00e676;
+    --vermelho: #ff4545;
 }
 
 * {
     box-sizing: border-box;
+}
+
+html {
+    color-scheme: dark;
 }
 
 body {
@@ -36,16 +44,22 @@ body {
     background:
         radial-gradient(
             ellipse at top left,
-            rgba(212, 175, 55, .09),
+            rgba(255, 204, 0, .15),
             transparent 45%
+        ),
+        radial-gradient(
+            ellipse at bottom right,
+            rgba(255, 170, 0, .08),
+            transparent 40%
         ),
         linear-gradient(
             135deg,
-            #09090b,
-            #17171b,
-            #0c0c0e
+            #050505,
+            #141414,
+            #080808
         );
 
+    background-attachment: fixed;
     color: var(--texto);
     min-height: 100vh;
 
@@ -56,7 +70,9 @@ body {
     gap: 2vh;
 }
 
-/* CABEÇALHO */
+/* =========================================
+   CABEÇALHO
+========================================= */
 
 header,
 footer {
@@ -69,7 +85,7 @@ footer {
 
 header {
     padding-bottom: 20px;
-    border-bottom: 1px solid var(--borda);
+    border-bottom: 2px solid var(--dourado);
 }
 
 .brand {
@@ -80,42 +96,55 @@ header {
 
 .brand img,
 .brand svg {
-    width: 70px;
-    height: 70px;
+    width: 75px;
+    height: 75px;
     object-fit: contain;
+
+    filter: drop-shadow(
+        0 0 10px rgba(255, 204, 0, .25)
+    );
 }
 
 #logoAlternativa rect {
-    fill: #29251b;
+    fill: #242000;
 }
 
 #logoAlternativa path {
-    fill: #d4af37;
+    fill: #ffcc00;
 }
 
 .brand strong {
     font-size: clamp(24px, 3vw, 48px);
-    font-weight: 700;
-    color: var(--champagne);
+    font-weight: 800;
+    color: var(--dourado);
     letter-spacing: -1px;
+
+    text-shadow:
+        0 0 20px rgba(255, 204, 0, .20);
 }
 
 .brand small {
     display: block;
-    margin-top: 4px;
+    margin-top: 5px;
     color: var(--secundario);
     font-size: clamp(13px, 1.2vw, 20px);
-    letter-spacing: 1px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
 }
 
-/* RELÓGIO */
+/* =========================================
+   RELÓGIO
+========================================= */
 
 #relogio {
     font-size: clamp(28px, 3.5vw, 55px);
-    font-weight: 700;
+    font-weight: 800;
     font-variant-numeric: tabular-nums;
-    color: var(--champagne);
+    color: var(--dourado);
     text-align: right;
+
+    text-shadow:
+        0 0 15px rgba(255, 204, 0, .20);
 }
 
 #data {
@@ -124,7 +153,9 @@ header {
     font-size: clamp(14px, 1.2vw, 20px);
 }
 
-/* ÁREA PRINCIPAL */
+/* =========================================
+   ÁREA PRINCIPAL
+========================================= */
 
 main {
     flex: 1;
@@ -146,65 +177,83 @@ main {
     align-items: center;
 
     text-align: center;
+    overflow: hidden;
 
     box-shadow:
-        0 15px 40px rgba(0, 0, 0, .35);
+        0 15px 40px rgba(0, 0, 0, .50);
 }
 
-/* PAINEL DO GUICHÊ */
+/* =========================================
+   PAINEL DO GUICHÊ
+========================================= */
 
 .local {
-    background:
-        radial-gradient(
-            ellipse at center,
-            #39301c,
-            #191710
-        );
+    background: linear-gradient(
+        145deg,
+        #ffe600,
+        #ffcc00,
+        #ffaa00
+    );
 
-    border: 1px solid #80632c;
+    border: 2px solid #ffe066;
+
+    box-shadow:
+        0 15px 40px rgba(0, 0, 0, .40),
+        0 0 30px rgba(255, 204, 0, .20);
 }
 
 .local::before {
     content: "";
     position: absolute;
     top: 0;
-    left: 15%;
-    width: 70%;
-    height: 3px;
+    left: 10%;
+    width: 80%;
+    height: 4px;
 
     background: linear-gradient(
         90deg,
         transparent,
-        #d4af37,
+        #ffffff,
         transparent
     );
 }
 
-/* PAINEL DO PACIENTE */
+.local .rotulo {
+    color: #171000;
+    font-weight: 800;
+}
+
+/* =========================================
+   PAINEL DO PACIENTE
+========================================= */
 
 .paciente {
     background: linear-gradient(
         145deg,
-        #222226,
-        #141417
+        #202020,
+        #101010
     );
 
     color: var(--texto);
-    border: 1px solid var(--borda);
+    border: 2px solid var(--dourado);
+
+    box-shadow:
+        0 15px 40px rgba(0, 0, 0, .45),
+        0 0 25px rgba(255, 204, 0, .10);
 }
 
 .paciente::before {
     content: "";
     position: absolute;
     top: 0;
-    left: 15%;
-    width: 70%;
-    height: 3px;
+    left: 10%;
+    width: 80%;
+    height: 4px;
 
     background: linear-gradient(
         90deg,
         transparent,
-        #f1d78a,
+        #ffcc00,
         transparent
     );
 }
@@ -213,25 +262,26 @@ main {
 
 .rotulo {
     font-size: clamp(16px, 2vw, 30px);
-    font-weight: 600;
+    font-weight: 700;
     letter-spacing: 3px;
     text-transform: uppercase;
-    color: var(--champagne);
+    color: var(--dourado);
 }
 
 /* NÚMERO DO GUICHÊ */
 
 .numero {
-    font-size: clamp(64px, 12vw, 180px);
+    font-size: clamp(64px, 12vw, 190px);
     font-weight: 900;
     line-height: 1.2;
 
-    color: var(--dourado);
+    color: #080808;
 
     text-shadow:
-        0 0 35px rgba(212, 175, 55, .18);
+        0 3px 0 rgba(255, 255, 255, .20);
 
     overflow-wrap: anywhere;
+    max-width: 100%;
 }
 
 /* NOME DO PACIENTE */
@@ -246,6 +296,9 @@ main {
 
     margin: 24px 0;
     letter-spacing: -1px;
+
+    text-shadow:
+        0 4px 15px rgba(0, 0, 0, .45);
 }
 
 .instrucao {
@@ -253,20 +306,27 @@ main {
     color: var(--secundario);
 }
 
-/* HISTÓRICO DE CHAMADAS */
+/* =========================================
+   HISTÓRICO DE CHAMADAS
+========================================= */
 
 .historico {
-    background: #151518;
+    background: #141414;
     border: 1px solid var(--borda);
     border-radius: 20px;
     padding: 22px;
+
+    box-shadow:
+        0 8px 25px rgba(0, 0, 0, .30);
 }
 
 .historico h2 {
-    margin: 0 0 16px;
+    margin: 0 0 18px;
     font-size: 22px;
-    color: var(--champagne);
-    font-weight: 600;
+    color: var(--dourado);
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
 }
 
 ul {
@@ -281,10 +341,14 @@ ul {
 
 li {
     min-width: 0;
-    background: #222226;
+    background: linear-gradient(
+        145deg,
+        #242424,
+        #191919
+    );
 
-    border: 1px solid #353239;
-    border-left: 3px solid var(--dourado);
+    border: 1px solid #484848;
+    border-left: 5px solid var(--dourado);
     border-radius: 10px;
 
     padding: 18px;
@@ -294,48 +358,63 @@ li {
 }
 
 li:hover {
-    background: #2a2a2e;
+    background: #292929;
     border-color: var(--dourado);
+
+    box-shadow:
+        0 0 15px rgba(255, 204, 0, .12);
 }
 
 li strong {
     display: block;
     font-size: clamp(16px, 1.7vw, 26px);
     color: var(--texto);
+    font-weight: 700;
 }
 
 li span {
     display: block;
-    color: var(--champagne);
+    color: var(--dourado);
     margin-top: 8px;
-    font-size: 15px;
+    font-size: clamp(14px, 1.2vw, 19px);
+    font-weight: 700;
 }
 
-/* BOTÕES */
+/* =========================================
+   BOTÕES
+========================================= */
 
 button {
-    background: #29251b;
-    color: var(--champagne);
+    background: linear-gradient(
+        135deg,
+        #ffe600,
+        #ffcc00,
+        #ffaa00
+    );
 
-    border: 1px solid #68532c;
+    color: #080808;
+
+    border: 1px solid #ffe066;
     border-radius: 9px;
 
-    padding: 12px 18px;
+    padding: 12px 20px;
 
     cursor: pointer;
     font-family: inherit;
     font-size: 15px;
-    font-weight: 600;
+    font-weight: 800;
+
+    box-shadow:
+        0 4px 12px rgba(255, 204, 0, .15);
 
     transition: .2s ease;
 }
 
 button:hover {
-    background: var(--dourado);
-    color: #14110a;
+    filter: brightness(1.12);
 
     box-shadow:
-        0 5px 20px rgba(212, 175, 55, .15);
+        0 5px 25px rgba(255, 204, 0, .35);
 
     transform: translateY(-2px);
 }
@@ -345,14 +424,16 @@ button:active {
 }
 
 button:focus-visible {
-    outline: 2px solid var(--champagne);
-    outline-offset: 3px;
+    outline: 2px solid #ffffff;
+    outline-offset: 4px;
 }
 
-/* RODAPÉ */
+/* =========================================
+   RODAPÉ
+========================================= */
 
 footer {
-    padding-top: 8px;
+    padding-top: 10px;
     color: var(--secundario);
 }
 
@@ -360,47 +441,78 @@ footer {
     display: flex;
     align-items: center;
     gap: 10px;
-    font-size: 14px;
+    font-size: 15px;
+    font-weight: 600;
 }
 
 /* INDICADOR DE CONEXÃO */
 
 .ponto {
-    width: 12px;
-    height: 12px;
+    width: 13px;
+    height: 13px;
+    flex-shrink: 0;
     border-radius: 50%;
-    background: #fbbf24;
+    background: #ffcc00;
+
+    box-shadow:
+        0 0 12px rgba(255, 204, 0, .40);
 }
 
 .online {
-    background: #4ade80;
-    box-shadow: 0 0 12px #4ade8060;
+    background: #00e676;
+
+    box-shadow:
+        0 0 15px rgba(0, 230, 118, .65);
 }
 
 .offline {
-    background: #fb7185;
-    box-shadow: 0 0 12px #fb718560;
+    background: #ff4545;
+
+    box-shadow:
+        0 0 15px rgba(255, 69, 69, .65);
 }
 
-/* ANIMAÇÃO DE NOVA CHAMADA */
+.status:has(.online) {
+    color: #00e676;
+}
+
+.status:has(.offline) {
+    color: #ff6565;
+}
+
+/* =========================================
+   ANIMAÇÃO DE NOVA CHAMADA
+========================================= */
 
 .destaque {
-    animation: chamada 1s ease 2;
+    animation: chamada 1.2s ease 2;
 }
 
 @keyframes chamada {
-    50% {
-        border-color: #f1d78a;
+
+    0%, 100% {
+        border-color: #ffcc00;
 
         box-shadow:
-            0 0 0 5px rgba(212, 175, 55, .3),
-            0 0 45px rgba(212, 175, 55, .2);
+            0 0 25px rgba(255, 204, 0, .10);
+
+        transform: scale(1);
+    }
+
+    50% {
+        border-color: #ffe066;
+
+        box-shadow:
+            0 0 0 4px rgba(255, 204, 0, .20),
+            0 0 40px rgba(255, 204, 0, .35);
 
         transform: scale(.99);
     }
 }
 
-/* BARRA DE ROLAGEM */
+/* =========================================
+   BARRA DE ROLAGEM
+========================================= */
 
 ::-webkit-scrollbar {
     width: 7px;
@@ -408,15 +520,26 @@ footer {
 }
 
 ::-webkit-scrollbar-track {
-    background: #111114;
+    background: #101010;
 }
 
 ::-webkit-scrollbar-thumb {
-    background: #68532c;
+    background: #b38f00;
     border-radius: 10px;
 }
 
-/* RESPONSIVIDADE */
+::-webkit-scrollbar-thumb:hover {
+    background: #ffcc00;
+}
+
+::selection {
+    background: #ffcc00;
+    color: #080808;
+}
+
+/* =========================================
+   RESPONSIVIDADE
+========================================= */
 
 @media (max-width: 700px) {
 
@@ -435,7 +558,11 @@ footer {
     }
 
     .numero {
-        font-size: 80px;
+        font-size: 90px;
+    }
+
+    .nome {
+        font-size: clamp(30px, 8vw, 55px);
     }
 
     .painel {
@@ -449,6 +576,10 @@ footer {
         height: 45px;
     }
 
+    .brand {
+        gap: 10px;
+    }
+
     .historico {
         padding: 16px;
     }
@@ -457,6 +588,24 @@ footer {
         justify-content: center;
     }
 }
+
+@media (max-width: 380px) {
+
+    ul {
+        grid-template-columns: 1fr;
+    }
+
+    header {
+        justify-content: center;
+    }
+
+    #relogio,
+    #data {
+        text-align: center;
+    }
+}
+
+/* ACESSIBILIDADE */
 
 @media (prefers-reduced-motion: reduce) {
     *,
@@ -467,7 +616,12 @@ footer {
     }
 }
 
+/* =========================================
+   FIM - HOSPITAL PRO BLACK & GOLD VIBRANT
+========================================= */
+
 </style>
+
 
 </head>
 
