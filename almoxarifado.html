@@ -713,33 +713,36 @@ setInterval(carregarEstoque, 30000);
 </script>
 
 
+
 <style>
 
 /* =========================================
    HOSPITAL PRO — PROJETO SENTINELA
-   ALMOXARIFADO | BLACK & GOLD
+   ALMOXARIFADO | BLACK & GOLD VIBRANT
 ========================================= */
 
 :root {
-    --fundo: #0c0c0e;
-    --painel: #18181c;
-    --card: #202024;
-    --campo: #111114;
+    --fundo: #080808;
+    --painel: #141414;
+    --card: #191919;
+    --campo: #101010;
 
-    --dourado: #d4af37;
-    --dourado-claro: #f1d78a;
-    --dourado-escuro: #a6812c;
+    --dourado: #ffcc00;
+    --dourado-claro: #ffe066;
+    --dourado-escuro: #ffaa00;
 
-    --texto: #f5f5f5;
-    --texto-secundario: #a5a5ae;
-    --borda: #38363a;
+    --texto: #ffffff;
+    --texto-secundario: #cccccc;
+    --borda: #484848;
 
-    --verde: #4ade80;
-    --verde-claro: #142d20;
-    --laranja: #fbbf24;
-    --laranja-claro: #332811;
-    --vermelho: #f87171;
-    --vermelho-claro: #35191c;
+    --verde: #00e676;
+    --verde-claro: #073b22;
+
+    --laranja: #ff9500;
+    --laranja-claro: #382300;
+
+    --vermelho: #ff4545;
+    --vermelho-claro: #400e14;
 }
 
 /* CONFIGURAÇÕES GERAIS */
@@ -758,13 +761,21 @@ body {
     min-height: 100vh;
     font-family: 'Segoe UI', Arial, sans-serif;
     color: var(--texto);
+
     background:
         radial-gradient(
             ellipse at top right,
-            rgba(212, 175, 55, 0.08),
+            rgba(255, 204, 0, .14),
             transparent 45%
         ),
+        radial-gradient(
+            ellipse at bottom left,
+            rgba(255, 170, 0, .06),
+            transparent 40%
+        ),
         var(--fundo);
+
+    background-attachment: fixed;
 }
 
 button, input, select {
@@ -773,24 +784,41 @@ button, input, select {
 
 button {
     cursor: pointer;
-    transition: 0.2s ease;
+    transition: .2s ease;
 }
 
 button:active {
-    transform: scale(0.98);
+    transform: scale(.98);
 }
 
-/* NAVBAR */
+button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* =========================================
+   NAVBAR
+========================================= */
 
 .navbar {
-    background: linear-gradient(135deg, #18181c, #101012);
-    border-bottom: 1px solid var(--dourado-escuro);
+    background: linear-gradient(
+        135deg,
+        #191919,
+        #080808
+    );
+
+    border-bottom: 2px solid var(--dourado);
     padding: 20px 35px;
+
     display: flex;
     justify-content: space-between;
     align-items: center;
     gap: 20px;
-    box-shadow: 0 5px 25px #0005;
+
+    box-shadow:
+        0 5px 25px #0008,
+        0 0 20px rgba(255, 204, 0, .08);
 }
 
 .nav-brand {
@@ -800,16 +828,21 @@ button:active {
 }
 
 .logo-icon {
-    width: 54px;
-    height: 54px;
+    width: 60px;
+    height: 60px;
     flex-shrink: 0;
+
     display: flex;
     align-items: center;
     justify-content: center;
-    background: #29251b;
-    border: 1px solid #665326;
+
+    background: #242000;
+    border: 1px solid var(--dourado);
     border-radius: 14px;
     font-size: 25px;
+
+    box-shadow:
+        0 0 15px rgba(255, 204, 0, .15);
 }
 
 .logo-icon img {
@@ -819,14 +852,17 @@ button:active {
 }
 
 .nav-brand h1 {
-    font-size: 21px;
-    font-weight: 700;
-    color: var(--dourado-claro);
+    font-size: 23px;
+    font-weight: 800;
+    color: var(--dourado);
+
+    text-shadow:
+        0 0 15px rgba(255, 204, 0, .20);
 }
 
 .nav-brand span {
     display: block;
-    font-size: 12px;
+    font-size: 13px;
     color: var(--texto-secundario);
     margin-top: 5px;
 }
@@ -838,29 +874,40 @@ button:active {
 }
 
 .user-pill {
-    background: #242428;
-    border: 1px solid var(--borda);
+    background: #242000;
+    border: 1px solid #806600;
+    color: var(--dourado-claro);
+
     padding: 10px 16px;
     border-radius: 30px;
     font-size: 13px;
+    font-weight: 600;
 }
 
 .btn-nav {
-    background: var(--vermelho-claro);
-    color: var(--vermelho);
-    border: 1px solid #633033;
+    background: #dc2626;
+    color: #ffffff;
+
+    border: 1px solid #ff4545;
     text-decoration: none;
     padding: 10px 18px;
     border-radius: 9px;
+
     font-size: 13px;
-    transition: 0.2s;
+    font-weight: 700;
+    transition: .2s;
 }
 
 .btn-nav:hover {
-    background: #642326;
+    background: #b91c1c;
+
+    box-shadow:
+        0 0 18px rgba(255, 69, 69, .30);
 }
 
-/* CONTAINER */
+/* =========================================
+   CONTAINER
+========================================= */
 
 .container {
     width: 100%;
@@ -873,16 +920,24 @@ button:active {
 
 .alerta-estoque {
     background: var(--laranja-claro);
-    border: 1px solid #685021;
-    border-left: 4px solid var(--laranja);
-    color: var(--laranja);
+    border: 1px solid var(--laranja);
+    border-left: 5px solid var(--laranja);
+
+    color: #ffb84d;
     padding: 16px 20px;
     border-radius: 10px;
     margin-bottom: 25px;
+
     font-size: 14px;
+    font-weight: 600;
+
+    box-shadow:
+        0 0 15px rgba(255, 149, 0, .10);
 }
 
-/* INDICADORES */
+/* =========================================
+   INDICADORES DE ESTOQUE
+========================================= */
 
 .stats-nar {
     display: grid;
@@ -892,67 +947,136 @@ button:active {
 }
 
 .stat-card {
-    background: linear-gradient(145deg, #222226, #17171a);
-    border: 1px solid var(--borda);
+    background: linear-gradient(
+        145deg,
+        #222222,
+        #141414
+    );
+
+    border: 1px solid #806600;
     padding: 24px 20px;
     border-radius: 15px;
+
     display: flex;
     align-items: center;
     gap: 17px;
-    box-shadow: 0 5px 18px #0003;
-    transition: 0.25s;
+
+    box-shadow: 0 5px 18px #0005;
+    transition: .25s ease;
 }
 
 .stat-card:hover {
     transform: translateY(-4px);
-    border-color: var(--dourado-escuro);
-    box-shadow: 0 8px 25px #0006;
+
+    box-shadow:
+        0 8px 25px #0008,
+        0 0 20px rgba(255, 204, 0, .10);
 }
 
 .stat-icon {
-    width: 54px;
-    height: 54px;
+    width: 58px;
+    height: 58px;
     flex-shrink: 0;
+
     display: flex;
     align-items: center;
     justify-content: center;
+
     border-radius: 12px;
-    font-size: 23px;
+    font-size: 25px;
 }
+
+/* TOTAL DE ITENS */
 
 .purple {
-    background: #30291a;
-    color: var(--dourado);
+    background: linear-gradient(
+        135deg,
+        #ffe600,
+        #ffaa00
+    );
+
+    color: #080808;
+
+    box-shadow:
+        0 0 18px rgba(255, 204, 0, .20);
 }
+
+/* ESTOQUE NORMAL */
 
 .green {
-    background: var(--verde-claro);
-    color: var(--verde);
+    background: var(--verde);
+    color: #052e16;
+
+    box-shadow:
+        0 0 18px rgba(0, 230, 118, .20);
 }
+
+/* ESTOQUE BAIXO */
 
 .orange {
-    background: var(--laranja-claro);
-    color: var(--laranja);
+    background: var(--laranja);
+    color: #241300;
+
+    box-shadow:
+        0 0 18px rgba(255, 149, 0, .20);
 }
 
+/* ESTOQUE ZERADO */
+
 .red {
-    background: var(--vermelho-claro);
-    color: var(--vermelho);
+    background: var(--vermelho);
+    color: #240000;
+
+    box-shadow:
+        0 0 18px rgba(255, 69, 69, .20);
 }
 
 .stat-value {
-    font-size: 30px;
-    font-weight: 750;
-    color: var(--dourado-claro);
+    font-size: 34px;
+    font-weight: 800;
+    color: var(--dourado);
+    font-variant-numeric: tabular-nums;
 }
 
 .stat-label {
-    font-size: 12px;
+    font-size: 13px;
     color: var(--texto-secundario);
     margin-top: 5px;
 }
 
-/* GRID PRINCIPAL */
+/* CORES INDIVIDUAIS DOS CARDS */
+
+.stat-card:has(.purple) {
+    border-color: var(--dourado);
+}
+
+.stat-card:has(.green) {
+    border-color: var(--verde);
+}
+
+.stat-card:has(.orange) {
+    border-color: var(--laranja);
+}
+
+.stat-card:has(.red) {
+    border-color: var(--vermelho);
+}
+
+.stat-card:has(.green) .stat-value {
+    color: var(--verde);
+}
+
+.stat-card:has(.orange) .stat-value {
+    color: var(--laranja);
+}
+
+.stat-card:has(.red) .stat-value {
+    color: var(--vermelho);
+}
+
+/* =========================================
+   GRID PRINCIPAL
+========================================= */
 
 .main-grid {
     display: grid;
@@ -969,38 +1093,55 @@ button:active {
 
 .card {
     background: var(--painel);
-    border: 1px solid var(--borda);
+    border: 1px solid #806600;
     border-radius: 15px;
-    box-shadow: 0 6px 25px #0003;
+
+    box-shadow:
+        0 6px 25px #0005,
+        0 0 15px rgba(255, 204, 0, .04);
+
     overflow: hidden;
 }
 
 .card-header {
     padding: 20px 22px;
-    background: linear-gradient(135deg, #232321, #19191c);
-    border-bottom: 1px solid var(--borda);
+
+    background: linear-gradient(
+        135deg,
+        #302600,
+        #191919
+    );
+
+    border-bottom: 1px solid #806600;
+
     display: flex;
     justify-content: space-between;
     align-items: center;
+    flex-wrap: wrap;
     gap: 12px;
 }
 
 .card-header h2 {
-    font-size: 16px;
-    font-weight: 700;
-    color: var(--dourado-claro);
+    font-size: 17px;
+    font-weight: 800;
+    color: var(--dourado);
 }
 
 .card-body {
     padding: 22px;
+    min-width: 0;
+    overflow-x: auto;
 }
 
-/* ABAS */
+/* =========================================
+   ABAS
+========================================= */
 
 .entrada-tabs {
     display: flex;
     background: var(--campo);
     border: 1px solid var(--borda);
+
     padding: 5px;
     border-radius: 10px;
     gap: 5px;
@@ -1014,7 +1155,7 @@ button:active {
     padding: 12px 8px;
     border-radius: 7px;
     font-size: 12px;
-    font-weight: 650;
+    font-weight: 700;
 }
 
 .tab-btn {
@@ -1023,21 +1164,26 @@ button:active {
 }
 
 .tab-btn:hover {
-    background: #29251b;
-    color: var(--dourado-claro);
+    background: #302600;
+    color: var(--dourado);
 }
 
 .tab-btn-active {
     background: linear-gradient(
         135deg,
-        var(--dourado-claro),
-        var(--dourado)
+        #ffe600,
+        #ffb800
     );
-    color: #17130a;
-    box-shadow: 0 3px 10px #0004;
+
+    color: #080808;
+
+    box-shadow:
+        0 3px 15px rgba(255, 204, 0, .20);
 }
 
-/* FORMULÁRIOS */
+/* =========================================
+   FORMULÁRIOS
+========================================= */
 
 .form-group {
     margin-bottom: 20px;
@@ -1047,8 +1193,8 @@ button:active {
     display: block;
     margin-bottom: 9px;
     font-size: 13px;
-    font-weight: 600;
-    color: var(--dourado-claro);
+    font-weight: 700;
+    color: var(--dourado);
 }
 
 .form-group small {
@@ -1060,18 +1206,20 @@ button:active {
 .search-input {
     width: 100%;
     padding: 13px 14px;
+
     background: var(--campo);
-    border: 1px solid var(--borda);
+    border: 1px solid #555555;
     border-radius: 9px;
+
     color: var(--texto);
-    font-size: 13px;
+    font-size: 14px;
     outline: none;
-    transition: 0.2s;
+    transition: .2s ease;
 }
 
 .form-control::placeholder,
 .search-input::placeholder {
-    color: #85858e;
+    color: #aaaaaa;
 }
 
 .form-control:hover,
@@ -1082,7 +1230,10 @@ button:active {
 .form-control:focus,
 .search-input:focus {
     border-color: var(--dourado);
-    box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.10);
+
+    box-shadow:
+        0 0 0 3px rgba(255, 204, 0, .15),
+        0 0 15px rgba(255, 204, 0, .08);
 }
 
 select option {
@@ -1090,31 +1241,40 @@ select option {
     color: var(--texto);
 }
 
-/* BOTÕES */
+/* =========================================
+   BOTÕES
+========================================= */
 
 .btn-full {
     width: 100%;
     padding: 15px;
     border: none;
     border-radius: 9px;
-    font-size: 13px;
-    font-weight: 700;
+    font-size: 14px;
+    font-weight: 800;
 }
 
 .btn-purple {
     background: linear-gradient(
         135deg,
-        var(--dourado-claro),
-        var(--dourado),
-        var(--dourado-escuro)
+        #ffe600,
+        #ffcc00,
+        #ffaa00
     );
-    color: #141108;
+
+    color: #080808;
+
+    box-shadow:
+        0 4px 15px rgba(255, 204, 0, .15);
 }
 
 .btn-purple:hover {
     filter: brightness(1.12);
-    box-shadow: 0 4px 20px rgba(212, 175, 55, 0.18);
-    transform: translateY(-1px);
+
+    box-shadow:
+        0 4px 25px rgba(255, 204, 0, .35);
+
+    transform: translateY(-2px);
 }
 
 .btn-sm {
@@ -1122,38 +1282,74 @@ select option {
     border: 1px solid transparent;
     border-radius: 7px;
     font-size: 12px;
-    font-weight: 600;
+    font-weight: 700;
     white-space: nowrap;
 }
 
 .btn-secondary {
-    background: #30291a;
-    border-color: #554722;
-    color: var(--dourado-claro);
+    background: #302600;
+    border-color: var(--dourado);
+    color: var(--dourado);
 }
 
 .btn-secondary:hover {
-    background: #46391e;
+    background: var(--dourado);
+    color: #080808;
 }
 
 .btn-success {
-    background: var(--verde-claro);
-    border-color: #245638;
-    color: var(--verde);
+    background: var(--verde);
+    border-color: var(--verde);
+    color: #052e16;
 }
 
 .btn-success:hover {
-    background: #21452e;
+    filter: brightness(1.12);
+
+    box-shadow:
+        0 0 15px rgba(0, 230, 118, .25);
 }
 
 .btn-danger-sm {
-    background: var(--vermelho-claro);
-    border-color: #633033;
-    color: var(--vermelho);
+    background: #dc2626;
+    border-color: #ff4545;
+    color: #ffffff;
 }
 
 .btn-danger-sm:hover {
-    background: #572326;
+    background: #b91c1c;
+
+    box-shadow:
+        0 0 15px rgba(255, 69, 69, .25);
+}
+
+/* BOTÃO VOLTAR */
+
+.btn-voltar {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    padding: 10px 18px;
+    background: #141414;
+    color: var(--dourado);
+
+    border: 1px solid var(--dourado);
+    border-radius: 8px;
+
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    margin-bottom: 20px;
+
+    cursor: pointer;
+    transition: .2s;
+}
+
+.btn-voltar:hover {
+    background: var(--dourado);
+    color: #080808;
+    transform: translateX(-3px);
 }
 
 /* PESQUISA */
@@ -1164,7 +1360,9 @@ select option {
     margin-bottom: 16px;
 }
 
-/* FILTROS */
+/* =========================================
+   FILTROS
+========================================= */
 
 .Filtrar-chips {
     display: flex;
@@ -1174,29 +1372,37 @@ select option {
 }
 
 .chip {
-    padding: 8px 13px;
-    background: #242428;
+    padding: 9px 14px;
+    background: #242424;
     color: var(--texto-secundario);
-    border: 1px solid var(--borda);
+
+    border: 1px solid #555555;
     border-radius: 20px;
+
     cursor: pointer;
     font-size: 12px;
-    transition: 0.2s;
+    font-weight: 600;
+    transition: .2s;
 }
 
 .chip:hover {
     border-color: var(--dourado);
-    color: var(--dourado-claro);
+    color: var(--dourado);
 }
 
 .chip.active {
     background: var(--dourado);
-    color: #17130a;
+    color: #080808;
     border-color: var(--dourado);
-    font-weight: 700;
+    font-weight: 800;
+
+    box-shadow:
+        0 0 12px rgba(255, 204, 0, .20);
 }
 
-/* TABELA DE ESTOQUE */
+/* =========================================
+   TABELA DE ESTOQUE
+========================================= */
 
 .estoque-table {
     width: 100%;
@@ -1206,37 +1412,48 @@ select option {
 }
 
 .estoque-table thead {
-    background: #26231c;
+    background: linear-gradient(
+        135deg,
+        #ffe600,
+        #ffb800
+    );
 }
 
 .estoque-table th {
-    padding: 15px 12px;
+    padding: 16px 12px;
     text-align: left;
-    color: var(--dourado-claro);
-    font-size: 11px;
-    font-weight: 700;
+
+    color: #080808;
+    font-size: 12px;
+    font-weight: 800;
+
     text-transform: uppercase;
-    letter-spacing: 0.5px;
-    border-bottom: 1px solid var(--dourado-escuro);
+    letter-spacing: .5px;
+
+    border-bottom: 1px solid var(--dourado);
 }
 
 .estoque-table td {
     padding: 15px 12px;
-    border-bottom: 1px solid var(--borda);
+    border-bottom: 1px solid #383838;
     color: var(--texto);
     vertical-align: middle;
 }
 
 .estoque-table tbody tr {
-    transition: 0.2s;
+    transition: .2s ease;
+}
+
+.estoque-table tbody tr:nth-child(even) {
+    background: #191919;
 }
 
 .estoque-table tbody tr:hover {
-    background: #22221f;
+    background: #302600;
 }
 
 .estoque-table td:first-child {
-    font-weight: 650;
+    font-weight: 700;
 }
 
 .estoque-table td:nth-child(2),
@@ -1248,32 +1465,50 @@ select option {
     text-align: right;
 }
 
-/* STATUS DO ESTOQUE */
+/* =========================================
+   STATUS DO ESTOQUE
+========================================= */
 
 .stock-badge {
     display: inline-flex;
     align-items: center;
-    padding: 7px 10px;
+
+    padding: 8px 12px;
     border-radius: 7px;
+
     font-size: 12px;
-    font-weight: 700;
+    font-weight: 800;
     white-space: nowrap;
 }
 
 .stock-ok {
-    background: var(--verde-claro);
-    color: var(--verde);
+    background: var(--verde);
+    color: #052e16;
+
+    box-shadow:
+        0 0 10px rgba(0, 230, 118, .15);
 }
 
 .stock-low {
-    background: var(--laranja-claro);
-    color: var(--laranja);
+    background: var(--laranja);
+    color: #241300;
+
+    box-shadow:
+        0 0 10px rgba(255, 149, 0, .15);
 }
 
-.stock-critical,
+.stock-critical {
+    background: #ff4545;
+    color: #240000;
+
+    box-shadow:
+        0 0 10px rgba(255, 69, 69, .15);
+}
+
 .stock-empty {
-    background: var(--vermelho-claro);
-    color: var(--vermelho);
+    background: #b91c1c;
+    color: #ffffff;
+    border: 1px solid #ff4545;
 }
 
 .action-row {
@@ -1284,20 +1519,30 @@ select option {
     margin: 2px;
 }
 
-/* HISTÓRICO */
+/* =========================================
+   HISTÓRICO
+========================================= */
 
 .hist-item {
-    background: var(--campo);
-    border: 1px solid var(--borda);
-    border-left: 3px solid var(--dourado);
+    background: #191919;
+    border: 1px solid #484848;
+    border-left: 4px solid var(--dourado);
+
     border-radius: 9px;
-    padding: 13px;
+    padding: 15px;
     margin-bottom: 10px;
+
+    transition: .2s ease;
+}
+
+.hist-item:hover {
+    border-color: var(--dourado);
+    background: #242000;
 }
 
 .hist-item strong {
     display: block;
-    color: var(--dourado-claro);
+    color: var(--dourado);
     font-size: 14px;
     margin-bottom: 6px;
 }
@@ -1321,16 +1566,21 @@ select option {
 .empy-icon {
     font-size: 36px;
     margin-bottom: 12px;
+    color: var(--dourado);
 }
 
-/* MODAL */
+/* =========================================
+   MODAL DE EDIÇÃO
+========================================= */
 
 .modal-overlay {
     display: none;
     position: fixed;
     inset: 0;
-    background: rgba(0, 0, 0, 0.78);
-    backdrop-filter: blur(6px);
+
+    background: rgba(0, 0, 0, .85);
+    backdrop-filter: blur(7px);
+
     z-index: 100;
     align-items: center;
     justify-content: center;
@@ -1343,18 +1593,30 @@ select option {
 
 .modal-box {
     width: min(440px, 100%);
-    background: var(--painel);
-    border: 1px solid var(--dourado-escuro);
+    max-height: 90vh;
+    overflow-y: auto;
+
+    background: linear-gradient(
+        145deg,
+        #222222,
+        #141414
+    );
+
+    border: 2px solid var(--dourado);
     border-radius: 16px;
     padding: 28px;
-    box-shadow: 0 15px 60px #0008;
-    animation: aparecer 0.25s ease;
+
+    box-shadow:
+        0 15px 60px #000a,
+        0 0 30px rgba(255, 204, 0, .15);
+
+    animation: aparecer .25s ease;
 }
 
 .modal-title {
-    color: var(--dourado-claro);
-    font-size: 19px;
-    font-weight: 700;
+    color: var(--dourado);
+    font-size: 21px;
+    font-weight: 800;
     margin-bottom: 24px;
 }
 
@@ -1368,48 +1630,57 @@ select option {
     flex: 1;
 }
 
-/* NOTIFICAÇÕES */
+/* =========================================
+   NOTIFICAÇÕES
+========================================= */
 
 .toast {
     display: none;
     position: fixed;
     bottom: 25px;
     right: 25px;
+
     max-width: calc(100vw - 50px);
     padding: 17px 22px;
     border-radius: 10px;
+
     background: var(--painel);
-    color: var(--dourado-claro);
-    border: 1px solid var(--dourado-escuro);
+    color: var(--dourado);
+    border: 1px solid var(--dourado);
+
     box-shadow: 0 8px 30px #0007;
+
     font-size: 14px;
+    font-weight: 700;
     z-index: 110;
 }
 
 .toast.show {
     display: block;
-    animation: aparecer 0.25s ease;
+    animation: aparecer .25s ease;
 }
 
 .toast-success {
-    background: var(--verde-claro);
-    color: var(--verde);
-    border-color: #245638;
+    background: var(--verde);
+    color: #052e16;
+    border-color: var(--verde);
 }
 
 .toast-error {
-    background: var(--vermelho-claro);
-    color: var(--vermelho);
-    border-color: #633033;
+    background: #b91c1c;
+    color: #ffffff;
+    border-color: var(--vermelho);
 }
 
 .toast-warning {
-    background: var(--laranja-claro);
-    color: var(--laranja);
-    border-color: #685021;
+    background: var(--laranja);
+    color: #241300;
+    border-color: var(--laranja);
 }
 
-/* ANIMAÇÕES */
+/* =========================================
+   ANIMAÇÕES
+========================================= */
 
 @keyframes aparecer {
     from {
@@ -1435,20 +1706,29 @@ select option {
 }
 
 ::-webkit-scrollbar-thumb {
-    background: #52462b;
+    background: #b38f00;
     border-radius: 10px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-    background: var(--dourado-escuro);
+    background: var(--dourado);
 }
+
+/* ACESSIBILIDADE */
 
 :focus-visible {
     outline: 2px solid var(--dourado);
     outline-offset: 3px;
 }
 
-/* RESPONSIVIDADE */
+::selection {
+    background: var(--dourado);
+    color: #080808;
+}
+
+/* =========================================
+   RESPONSIVIDADE
+========================================= */
 
 @media (max-width: 1100px) {
 
@@ -1459,7 +1739,6 @@ select option {
     .main-grid {
         grid-template-columns: 1fr;
     }
-
 }
 
 @media (max-width: 600px) {
@@ -1470,7 +1749,7 @@ select option {
     }
 
     .nav-brand h1 {
-        font-size: 16px;
+        font-size: 17px;
     }
 
     .nav-brand span {
@@ -1480,6 +1759,7 @@ select option {
     .nav-user {
         width: 100%;
         justify-content: space-between;
+        flex-wrap: wrap;
     }
 
     .container {
@@ -1510,17 +1790,24 @@ select option {
         right: 15px;
         max-width: calc(100vw - 30px);
     }
-
 }
 
 @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after {
+
+    *,
+    *::before,
+    *::after {
         animation: none !important;
         transition: none !important;
     }
 }
 
+/* =========================================
+   FIM — BLACK & GOLD VIBRANT
+========================================= */
+
 </style>
+
 
 </body>
 </html>
