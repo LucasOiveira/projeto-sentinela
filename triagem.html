@@ -235,43 +235,51 @@ async function carregarPacientes() {
 
 
 // CHAMAR PACIENTE NA TV
+
 async function chamarNaTV(nome) {
 
+    if (typeof nome !== "string" || !nome.trim()) {
+        alert("Este paciente não possui um nome válido.");
+        return;
+    }
+
     try {
-
         const resposta = await fetch(`${API_URL}/tv/chamar`, {
-
             method: "POST",
-
             headers: {
                 "Content-Type": "application/json"
             },
-
             body: JSON.stringify({
                 localTipo: "GUICHÊ",
                 localNumero: "01",
-                paciente: nome
+                paciente: nome.trim()
             })
-
         });
 
-        const data = await resposta.json();
+        const texto = await resposta.text();
 
         if (!resposta.ok) {
-            throw new Error(data.erro || "Erro ao chamar paciente");
+            throw new Error(
+                "HTTP " + resposta.status + ": " + texto
+            );
         }
 
-        alert("Paciente chamado na TV!");
+        const data = JSON.parse(texto);
+
+        if (!data.sucesso) {
+            throw new Error("Chamada não confirmada pelo servidor.");
+        }
+
+        document.getElementById("nome").value = nome.trim();
+
+        alert("Paciente chamado na TV com sucesso!");
 
     } catch (erro) {
-
-        console.error(erro);
-
-        alert("Não foi possível chamar o paciente. Verifique o servidor.");
-
+        console.error("Erro na chamada:", erro);
+        alert("Erro ao chamar paciente: " + erro.message);
     }
-
 }
+
 
 
 // CLASSIFICAÇÃO DE RISCO
