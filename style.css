@@ -694,4 +694,28 @@ td button {
     }
 }
 
+.btn-voltar {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 18px;
+    background: #18181c;
+    color: #d4af37;
+    border: 1px solid #d4af37;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: 0.2s ease;
+    width: auto;
+    margin-bottom: 20px;
+}
+
+.btn-voltar:hover {
+    background: #d4af37;
+    color: #0c0c0e;
+    transform: translateX(-3px);
+}
+
 /* FIM - HOSPITAL PRO BLACK & GOLD */
