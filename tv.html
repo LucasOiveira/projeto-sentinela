@@ -7,32 +7,1026 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hospital Pro | Painel de chamadas</title>
+
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:linear-gradient(135deg,#092443,#14558b);color:white;min-height:100vh;display:flex;flex-direction:column;padding:3vw;gap:2vh}header,footer{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}.brand{display:flex;align-items:center;gap:16px}.brand img,.brand svg{width:64px;height:64px;object-fit:contain}.brand strong{font-size:clamp(24px,3vw,48px)}.brand small{display:block;color:#b8ddfa}#relogio{font-size:clamp(24px,3vw,48px);font-weight:bold;text-align:right}#data{color:#b8ddfa;text-align:right}main{flex:1;display:grid;grid-template-columns:1fr 2fr;gap:20px;min-height:42vh}.painel{border-radius:24px;padding:24px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;box-shadow:0 12px 32px #0003}.local{background:#174b76;border:1px solid #ffffff30}.paciente{background:#f5faff;color:#102e4c}.rotulo{font-size:clamp(16px,2vw,30px);font-weight:bold;letter-spacing:2px;text-transform:uppercase}.numero{font-size:clamp(64px,12vw,180px);font-weight:900;color:#80d5ff;overflow-wrap:anywhere}.nome{font-size:clamp(34px,6vw,100px);font-weight:900;overflow-wrap:anywhere;max-width:100%;margin:24px 0}.instrucao{font-size:clamp(16px,2vw,28px);color:#52718e}.historico{background:#ffffff0d;border:1px solid #ffffff26;border-radius:20px;padding:20px}.historico h2{margin:0 0 12px;font-size:22px}ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}li{background:#ffffff12;border-radius:12px;padding:16px;overflow-wrap:anywhere}li strong{display:block;font-size:clamp(16px,1.7vw,26px)}li span{display:block;color:#9edbff;margin-top:8px}button{background:#ffffff15;color:white;border:1px solid #ffffff50;border-radius:9px;padding:12px 16px;cursor:pointer;font-size:15px}.status{display:flex;align-items:center;gap:9px}.ponto{width:12px;height:12px;border-radius:50%;background:#fbbf24}.online{background:#4ade80}.offline{background:#fb7185}.destaque{animation:chamada 1s ease 2}@keyframes chamada{50%{box-shadow:0 0 0 8px #60c5ff;transform:scale(.985)}}@media(prefers-reduced-motion:reduce){.destaque{animation:none}}@media(max-width:700px){main{grid-template-columns:1fr}ul{grid-template-columns:repeat(2,1fr)}.numero{font-size:64px}.painel{padding:20px}}
+
+/* =========================================
+   HOSPITAL PRO - BLACK & GOLD
+   PAINEL DIGITAL DE CHAMADAS
+========================================= */
+
+:root {
+    --fundo: #0c0c0e;
+    --painel: #18181c;
+    --dourado: #d4af37;
+    --champagne: #f1d78a;
+    --texto: #f5f5f5;
+    --secundario: #a5a5ae;
+    --borda: #514329;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Arial, sans-serif;
+
+    background:
+        radial-gradient(
+            ellipse at top left,
+            rgba(212, 175, 55, .09),
+            transparent 45%
+        ),
+        linear-gradient(
+            135deg,
+            #09090b,
+            #17171b,
+            #0c0c0e
+        );
+
+    color: var(--texto);
+    min-height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+
+    padding: 2.5vw;
+    gap: 2vh;
+}
+
+/* CABEÇALHO */
+
+header,
+footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+header {
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--borda);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.brand img,
+.brand svg {
+    width: 70px;
+    height: 70px;
+    object-fit: contain;
+}
+
+#logoAlternativa rect {
+    fill: #29251b;
+}
+
+#logoAlternativa path {
+    fill: #d4af37;
+}
+
+.brand strong {
+    font-size: clamp(24px, 3vw, 48px);
+    font-weight: 700;
+    color: var(--champagne);
+    letter-spacing: -1px;
+}
+
+.brand small {
+    display: block;
+    margin-top: 4px;
+    color: var(--secundario);
+    font-size: clamp(13px, 1.2vw, 20px);
+    letter-spacing: 1px;
+}
+
+/* RELÓGIO */
+
+#relogio {
+    font-size: clamp(28px, 3.5vw, 55px);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: var(--champagne);
+    text-align: right;
+}
+
+#data {
+    color: var(--secundario);
+    text-align: right;
+    font-size: clamp(14px, 1.2vw, 20px);
+}
+
+/* ÁREA PRINCIPAL */
+
+main {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 24px;
+    min-height: 42vh;
+}
+
+.painel {
+    position: relative;
+    min-width: 0;
+    border-radius: 24px;
+    padding: 30px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+
+    box-shadow:
+        0 15px 40px rgba(0, 0, 0, .35);
+}
+
+/* PAINEL DO GUICHÊ */
+
+.local {
+    background:
+        radial-gradient(
+            ellipse at center,
+            #39301c,
+            #191710
+        );
+
+    border: 1px solid #80632c;
+}
+
+.local::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 15%;
+    width: 70%;
+    height: 3px;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #d4af37,
+        transparent
+    );
+}
+
+/* PAINEL DO PACIENTE */
+
+.paciente {
+    background: linear-gradient(
+        145deg,
+        #222226,
+        #141417
+    );
+
+    color: var(--texto);
+    border: 1px solid var(--borda);
+}
+
+.paciente::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 15%;
+    width: 70%;
+    height: 3px;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #f1d78a,
+        transparent
+    );
+}
+
+/* RÓTULOS */
+
+.rotulo {
+    font-size: clamp(16px, 2vw, 30px);
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--champagne);
+}
+
+/* NÚMERO DO GUICHÊ */
+
+.numero {
+    font-size: clamp(64px, 12vw, 180px);
+    font-weight: 900;
+    line-height: 1.2;
+
+    color: var(--dourado);
+
+    text-shadow:
+        0 0 35px rgba(212, 175, 55, .18);
+
+    overflow-wrap: anywhere;
+}
+
+/* NOME DO PACIENTE */
+
+.nome {
+    font-size: clamp(34px, 6vw, 100px);
+    font-weight: 800;
+    color: #ffffff;
+
+    overflow-wrap: anywhere;
+    max-width: 100%;
+
+    margin: 24px 0;
+    letter-spacing: -1px;
+}
+
+.instrucao {
+    font-size: clamp(16px, 2vw, 28px);
+    color: var(--secundario);
+}
+
+/* HISTÓRICO DE CHAMADAS */
+
+.historico {
+    background: #151518;
+    border: 1px solid var(--borda);
+    border-radius: 20px;
+    padding: 22px;
+}
+
+.historico h2 {
+    margin: 0 0 16px;
+    font-size: 22px;
+    color: var(--champagne);
+    font-weight: 600;
+}
+
+ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+}
+
+li {
+    min-width: 0;
+    background: #222226;
+
+    border: 1px solid #353239;
+    border-left: 3px solid var(--dourado);
+    border-radius: 10px;
+
+    padding: 18px;
+    overflow-wrap: anywhere;
+
+    transition: .25s ease;
+}
+
+li:hover {
+    background: #2a2a2e;
+    border-color: var(--dourado);
+}
+
+li strong {
+    display: block;
+    font-size: clamp(16px, 1.7vw, 26px);
+    color: var(--texto);
+}
+
+li span {
+    display: block;
+    color: var(--champagne);
+    margin-top: 8px;
+    font-size: 15px;
+}
+
+/* BOTÕES */
+
+button {
+    background: #29251b;
+    color: var(--champagne);
+
+    border: 1px solid #68532c;
+    border-radius: 9px;
+
+    padding: 12px 18px;
+
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+
+    transition: .2s ease;
+}
+
+button:hover {
+    background: var(--dourado);
+    color: #14110a;
+
+    box-shadow:
+        0 5px 20px rgba(212, 175, 55, .15);
+
+    transform: translateY(-2px);
+}
+
+button:active {
+    transform: scale(.97);
+}
+
+button:focus-visible {
+    outline: 2px solid var(--champagne);
+    outline-offset: 3px;
+}
+
+/* RODAPÉ */
+
+footer {
+    padding-top: 8px;
+    color: var(--secundario);
+}
+
+.status {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+}
+
+/* INDICADOR DE CONEXÃO */
+
+.ponto {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #fbbf24;
+}
+
+.online {
+    background: #4ade80;
+    box-shadow: 0 0 12px #4ade8060;
+}
+
+.offline {
+    background: #fb7185;
+    box-shadow: 0 0 12px #fb718560;
+}
+
+/* ANIMAÇÃO DE NOVA CHAMADA */
+
+.destaque {
+    animation: chamada 1s ease 2;
+}
+
+@keyframes chamada {
+    50% {
+        border-color: #f1d78a;
+
+        box-shadow:
+            0 0 0 5px rgba(212, 175, 55, .3),
+            0 0 45px rgba(212, 175, 55, .2);
+
+        transform: scale(.99);
+    }
+}
+
+/* BARRA DE ROLAGEM */
+
+::-webkit-scrollbar {
+    width: 7px;
+    height: 7px;
+}
+
+::-webkit-scrollbar-track {
+    background: #111114;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #68532c;
+    border-radius: 10px;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 700px) {
+
+    body {
+        padding: 16px;
+        gap: 16px;
+    }
+
+    main {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    ul {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .numero {
+        font-size: 80px;
+    }
+
+    .painel {
+        padding: 25px;
+        border-radius: 16px;
+    }
+
+    .brand img,
+    .brand svg {
+        width: 45px;
+        height: 45px;
+    }
+
+    .historico {
+        padding: 16px;
+    }
+
+    footer {
+        justify-content: center;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
 </style>
+
 </head>
+
 <body>
-<header><div class="brand"><img id="logo" src="css/logo.svg" alt="Logo Hospital Pro"><svg id="logoAlternativa" style="display:none" viewBox="0 0 64 64" aria-label="Símbolo Hospital Pro"><rect width="64" height="64" rx="15" fill="#eaf6ff"/><path d="M26 12h12v14h14v12H38v14H26V38H12V26h14z" fill="#1476b8"/></svg><div><strong>Hospital Pro</strong><small>Painel de atendimento</small></div></div><div><div id="relogio">--:--</div><div id="data"></div></div></header>
-<main><section class="painel local"><div class="rotulo" id="local-tipo">LOCAL</div><div class="numero" id="local-number">--</div></section><section class="painel paciente" id="painel"><div class="rotulo">Paciente chamado</div><div class="nome" id="patient-name" aria-live="polite">Aguardando...</div><div class="instrucao">Acompanhe as chamadas neste painel</div></section></main>
-<section class="historico"><h2>Últimas chamadas</h2><ul id="history-list"><li>Nenhuma chamada</li></ul></section>
-<footer><div class="status"><span class="ponto" id="ponto"></span><span id="status">Conectando ao servidor...</span></div><div><button id="som">Ativar som</button> <button id="tela">Tela cheia</button></div></footer>
-<script>
-const API_URL = 'https://projeto-sentinela-api.onrender.com';
-const el = id => document.getElementById(id);
-let ultimoId = null, inicializado = false, audio = null, somAtivo = false;
-function fallbackLogo(){el('logo').style.display='none';el('logoAlternativa').style.display='block';}
-el('logo').addEventListener('error',fallbackLogo);
-if(el('logo').complete && !el('logo').naturalWidth) fallbackLogo();
-function relogio(){const agora=new Date();el('relogio').textContent=agora.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});el('data').textContent=agora.toLocaleDateString('pt-BR');}
-relogio();setInterval(relogio,1000);
-el('som').onclick=async()=>{try{if(somAtivo){somAtivo=false;window.speechSynthesis?.cancel();el('som').textContent='Ativar som';return;}const Audio=window.AudioContext||window.webkitAudioContext;if(Audio){audio=audio||new Audio();await audio.resume();}somAtivo=true;el('som').textContent='Desativar som';}catch(e){console.error(e);}};
-function anunciar(c){if(!somAtivo)return;if(audio){try{const o=audio.createOscillator(),g=audio.createGain();o.frequency.value=660;g.gain.setValueAtTime(.12,audio.currentTime);g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+.4);o.connect(g);g.connect(audio.destination);o.start();o.stop(audio.currentTime+.4);}catch(e){console.error(e);}}if('speechSynthesis' in window){window.speechSynthesis.cancel();const fala=new SpeechSynthesisUtterance(`${c.paciente}, compareça ao local ${c.localTipo||'guichê'}, número ${c.localNumero||''}`);fala.lang='pt-BR';window.speechSynthesis.speak(fala);}}
-el('tela').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen();}catch(e){console.error(e);}};
-async function atualizar(){const controller=new AbortController();const timeout=setTimeout(()=>controller.abort(),12000);try{const r=await fetch(`${API_URL}/tv/chamada`,{cache:'no-store',signal:controller.signal});if(!r.ok)throw new Error(`HTTP ${r.status}`);const data=await r.json();if(!data||!Array.isArray(data.historico))throw new Error('Resposta inesperada');const c=data.chamada;el('ponto').className='ponto online';el('status').textContent='Sistema conectado';if(c){el('local-tipo').textContent=c.localTipo||'GUICHÊ';el('local-number').textContent=c.localNumero??'--';el('patient-name').textContent=c.paciente||'Aguardando...';const chave=c.id??c.data??JSON.stringify(c);if(chave!==ultimoId){ultimoId=chave;el('painel').classList.remove('destaque');void el('painel').offsetWidth;el('painel').classList.add('destaque');if(inicializado)anunciar(c);}}else{ultimoId=null;el('local-tipo').textContent='LOCAL';el('local-number').textContent='--';el('patient-name').textContent='Aguardando...';}const lista=el('history-list');lista.replaceChildren();const historico=data.historico.filter(h=>h && (!c || h.id!==c.id)).slice(0,4);for(const h of historico){const li=document.createElement('li'),nome=document.createElement('strong'),local=document.createElement('span');nome.textContent=h.paciente||'Paciente';local.textContent=`${h.localTipo||'GUICHÊ'} ${h.localNumero??'--'}`;li.append(nome,local);lista.append(li);}if(!historico.length){const li=document.createElement('li');li.textContent='Nenhuma chamada anterior';lista.append(li);}inicializado=true;}catch(e){el('ponto').className='ponto offline';el('status').textContent='Sem conexão — tentando novamente';console.error('Erro no painel:',e);}finally{clearTimeout(timeout);setTimeout(atualizar,2000);}}
-atualizar();
-</script>
+
+    <!-- CABEÇALHO -->
+    <header>
+
+        <div class="brand">
+
+            <img
+                id="logo"
+                src="logo.svg"
+                alt="Logo Hospital Pro"
+            >
+
+            <!-- LOGOTIPO ALTERNATIVO -->
+            <svg
+                id="logoAlternativa"
+                style="display:none"
+                viewBox="0 0 64 64"
+                aria-label="Símbolo Hospital Pro"
+            >
+                <rect
+                    width="64"
+                    height="64"
+                    rx="15"
+                    fill="#eaf6ff"
+                />
+
+                <path
+                    d="M26 12h12v14h14v12H38v14H26V38H12V26h14z"
+                    fill="#1476b8"
+                />
+            </svg>
+
+            <div>
+                <strong>Hospital Pro</strong>
+                <small>Painel de atendimento</small>
+            </div>
+
+        </div>
+
+        <!-- RELÓGIO E DATA -->
+        <div>
+            <div id="relogio">--:--</div>
+            <div id="data"></div>
+        </div>
+
+    </header>
+
+
+    <!-- PAINEL PRINCIPAL -->
+    <main>
+
+        <!-- LOCAL DE ATENDIMENTO -->
+        <section class="painel local">
+
+            <div class="rotulo" id="local-tipo">
+                LOCAL
+            </div>
+
+            <div class="numero" id="local-number">
+                --
+            </div>
+
+        </section>
+
+
+        <!-- PACIENTE CHAMADO -->
+        <section class="painel paciente" id="painel">
+
+            <div class="rotulo">
+                Paciente chamado
+            </div>
+
+            <div
+                class="nome"
+                id="patient-name"
+                aria-live="polite"
+            >
+                Aguardando...
+            </div>
+
+            <div class="instrucao">
+                Acompanhe as chamadas neste painel
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- HISTÓRICO DE CHAMADAS -->
+    <section class="historico">
+
+        <h2>Últimas chamadas</h2>
+
+        <ul id="history-list">
+            <li>Nenhuma chamada</li>
+        </ul>
+
+    </section>
+
+
+    <!-- RODAPÉ -->
+    <footer>
+
+        <!-- STATUS DA CONEXÃO -->
+        <div class="status">
+
+            <span class="ponto" id="ponto"></span>
+
+            <span id="status">
+                Conectando ao servidor...
+            </span>
+
+        </div>
+
+        <!-- CONTROLES DO PAINEL -->
+        <div>
+
+            <button id="som">
+                Ativar som
+            </button>
+
+            <button id="tela">
+                Tela cheia
+            </button>
+
+        </div>
+
+    </footer>
+
+
+    <script>
+
+        // =========================================
+        // CONFIGURAÇÕES DO SISTEMA
+        // =========================================
+
+        const API_URL =
+            'https://projeto-sentinela-api.onrender.com';
+
+        const el = id => document.getElementById(id);
+
+        let ultimoId = null;
+        let inicializado = false;
+        let audio = null;
+        let somAtivo = false;
+
+
+        // =========================================
+        // LOGOTIPO ALTERNATIVO
+        // =========================================
+
+        function fallbackLogo() {
+
+            el('logo').style.display = 'none';
+
+            el('logoAlternativa').style.display = 'block';
+
+        }
+
+        el('logo').addEventListener(
+            'error',
+            fallbackLogo
+        );
+
+        if (
+            el('logo').complete &&
+            !el('logo').naturalWidth
+        ) {
+            fallbackLogo();
+        }
+
+
+        // =========================================
+        // RELÓGIO E DATA
+        // =========================================
+
+        function relogio() {
+
+            const agora = new Date();
+
+            el('relogio').textContent =
+                agora.toLocaleTimeString('pt-BR', {
+                    hour: '2-digit',
+                    minute: '2-digit'
+                });
+
+            el('data').textContent =
+                agora.toLocaleDateString('pt-BR');
+
+        }
+
+        relogio();
+
+        setInterval(relogio, 1000);
+
+
+        // =========================================
+        // ATIVAR E DESATIVAR SOM
+        // =========================================
+
+        el('som').onclick = async () => {
+
+            try {
+
+                if (somAtivo) {
+
+                    somAtivo = false;
+
+                    window.speechSynthesis?.cancel();
+
+                    el('som').textContent = 'Ativar som';
+
+                    return;
+
+                }
+
+                const Audio =
+                    window.AudioContext ||
+                    window.webkitAudioContext;
+
+                if (Audio) {
+
+                    audio = audio || new Audio();
+
+                    await audio.resume();
+
+                }
+
+                somAtivo = true;
+
+                el('som').textContent = 'Desativar som';
+
+            } catch (e) {
+
+                console.error(e);
+
+            }
+
+        };
+
+
+        // =========================================
+        // ANÚNCIO SONORO DO PACIENTE
+        // =========================================
+
+        function anunciar(c) {
+
+            if (!somAtivo) return;
+
+
+            // EMITIR SINAL SONORO
+
+            if (audio) {
+
+                try {
+
+                    const o = audio.createOscillator();
+
+                    const g = audio.createGain();
+
+                    o.frequency.value = 660;
+
+                    g.gain.setValueAtTime(
+                        .12,
+                        audio.currentTime
+                    );
+
+                    g.gain.exponentialRampToValueAtTime(
+                        .001,
+                        audio.currentTime + .4
+                    );
+
+                    o.connect(g);
+
+                    g.connect(audio.destination);
+
+                    o.start();
+
+                    o.stop(audio.currentTime + .4);
+
+                } catch (e) {
+
+                    console.error(e);
+
+                }
+
+            }
+
+
+            // ANUNCIAR PACIENTE POR VOZ
+
+            if ('speechSynthesis' in window) {
+
+                window.speechSynthesis.cancel();
+
+                const fala = new SpeechSynthesisUtterance(
+                    `${c.paciente}, compareça ao local ${
+                        c.localTipo || 'guichê'
+                    }, número ${c.localNumero || ''}`
+                );
+
+                fala.lang = 'pt-BR';
+
+                window.speechSynthesis.speak(fala);
+
+            }
+
+        }
+
+
+        // =========================================
+        // MODO TELA CHEIA
+        // =========================================
+
+        el('tela').onclick = async () => {
+
+            try {
+
+                if (document.fullscreenElement) {
+
+                    await document.exitFullscreen();
+
+                } else {
+
+                    await document.documentElement
+                        .requestFullscreen();
+
+                }
+
+            } catch (e) {
+
+                console.error(e);
+
+            }
+
+        };
+
+
+        // =========================================
+        // ATUALIZAR PAINEL DE CHAMADAS
+        // =========================================
+
+        async function atualizar() {
+
+            const controller = new AbortController();
+
+            const timeout = setTimeout(
+                () => controller.abort(),
+                12000
+            );
+
+            try {
+
+
+                // CONSULTAR BACKEND NO RENDER
+
+                const r = await fetch(
+                    `${API_URL}/tv/chamada`,
+                    {
+                        cache: 'no-store',
+                        signal: controller.signal
+                    }
+                );
+
+                if (!r.ok) {
+
+                    throw new Error(`HTTP ${r.status}`);
+
+                }
+
+                const data = await r.json();
+
+                if (
+                    !data ||
+                    !Array.isArray(data.historico)
+                ) {
+
+                    throw new Error('Resposta inesperada');
+
+                }
+
+                const c = data.chamada;
+
+
+                // ATUALIZAR STATUS DA CONEXÃO
+
+                el('ponto').className = 'ponto online';
+
+                el('status').textContent =
+                    'Sistema conectado';
+
+
+                // EXIBIR CHAMADA ATUAL
+
+                if (c) {
+
+                    el('local-tipo').textContent =
+                        c.localTipo || 'GUICHÊ';
+
+                    el('local-number').textContent =
+                        c.localNumero ?? '--';
+
+                    el('patient-name').textContent =
+                        c.paciente || 'Aguardando...';
+
+
+                    // IDENTIFICAR NOVA CHAMADA
+
+                    const chave =
+                        c.id ??
+                        c.data ??
+                        JSON.stringify(c);
+
+                    if (chave !== ultimoId) {
+
+                        ultimoId = chave;
+
+
+                        // ANIMAÇÃO DE DESTAQUE
+
+                        el('painel').classList.remove(
+                            'destaque'
+                        );
+
+                        void el('painel').offsetWidth;
+
+                        el('painel').classList.add(
+                            'destaque'
+                        );
+
+
+                        // REPRODUZIR ANÚNCIO
+
+                        if (inicializado) {
+
+                            anunciar(c);
+
+                        }
+
+                    }
+
+                } else {
+
+                    ultimoId = null;
+
+                    el('local-tipo').textContent = 'LOCAL';
+
+                    el('local-number').textContent = '--';
+
+                    el('patient-name').textContent =
+                        'Aguardando...';
+
+                }
+
+
+                // =====================================
+                // HISTÓRICO DAS ÚLTIMAS CHAMADAS
+                // =====================================
+
+                const lista = el('history-list');
+
+                lista.replaceChildren();
+
+                const historico = data.historico
+                    .filter(
+                        h => h && (!c || h.id !== c.id)
+                    )
+                    .slice(0, 4);
+
+
+                // CRIAR ITENS DO HISTÓRICO
+
+                for (const h of historico) {
+
+                    const li =
+                        document.createElement('li');
+
+                    const nome =
+                        document.createElement('strong');
+
+                    const local =
+                        document.createElement('span');
+
+                    nome.textContent =
+                        h.paciente || 'Paciente';
+
+                    local.textContent =
+                        `${h.localTipo || 'GUICHÊ'} ${
+                            h.localNumero ?? '--'
+                        }`;
+
+                    li.append(nome, local);
+
+                    lista.append(li);
+
+                }
+
+
+                // HISTÓRICO VAZIO
+
+                if (!historico.length) {
+
+                    const li =
+                        document.createElement('li');
+
+                    li.textContent =
+                        'Nenhuma chamada anterior';
+
+                    lista.append(li);
+
+                }
+
+                inicializado = true;
+
+
+            } catch (e) {
+
+
+                // TRATAMENTO DE ERROS DE CONEXÃO
+
+                el('ponto').className = 'ponto offline';
+
+                el('status').textContent =
+                    'Sem conexão — tentando novamente';
+
+                console.error('Erro no painel:', e);
+
+
+            } finally {
+
+
+                // ATUALIZAR A CADA 2 SEGUNDOS
+
+                clearTimeout(timeout);
+
+                setTimeout(atualizar, 2000);
+
+            }
+
+        }
+
+
+        // =========================================
+        // INICIALIZAR PAINEL
+        // =========================================
+
+        atualizar();
+
+    </script>
+
 </body>
+
 </html>
+
 
 
 
