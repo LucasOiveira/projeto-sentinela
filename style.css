@@ -1,5 +1,702 @@
 
 /* =========================================
+   HOSPITAL PRO - BLACK & GOLD PREMIUM
+   PROJETO SENTINELA
+========================================= */
+
+:root {
+    --fundo: #0c0c0e;
+    --painel: #18181c;
+    --card: #202024;
+    --campo: #111114;
+    --dourado: #d4af37;
+    --dourado-claro: #f1d78a;
+    --dourado-escuro: #a6812c;
+    --texto: #f5f5f5;
+    --texto-secundario: #a5a5ae;
+    --borda: #38363a;
+    --verde: #22c55e;
+    --amarelo: #eab308;
+    --vermelho: #ef4444;
+}
+
+/* CONFIGURAÇÕES GERAIS */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    color-scheme: dark;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, Helvetica, sans-serif;
+    margin: 0;
+    padding: 35px 20px;
+    min-height: 100vh;
+
+    background:
+        radial-gradient(
+            ellipse at top left,
+            rgba(212, 175, 55, 0.09),
+            transparent 45%
+        ),
+        radial-gradient(
+            ellipse at bottom right,
+            rgba(212, 175, 55, 0.05),
+            transparent 40%
+        ),
+        linear-gradient(
+            135deg,
+            #09090b,
+            #17171b,
+            #0c0c0e
+        );
+
+    background-attachment: fixed;
+    color: var(--texto);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* CONTAINER PRINCIPAL */
+
+.container {
+    width: 100%;
+    max-width: 480px;
+    min-width: 0;
+
+    background: linear-gradient(
+        145deg,
+        #1d1d21,
+        #141417
+    );
+
+    padding: 35px;
+    border: 1px solid rgba(212, 175, 55, 0.25);
+    border-radius: 22px;
+
+    box-shadow:
+        0 25px 70px rgba(0, 0, 0, 0.55),
+        0 0 35px rgba(212, 175, 55, 0.035);
+
+    text-align: center;
+    animation: aparecer .5s ease;
+}
+
+/* PÁGINAS COM MAIS CONTEÚDO */
+
+.container:has(.pacientes-fila),
+.container:has(table) {
+    max-width: 1000px;
+    text-align: left;
+    align-self: flex-start;
+}
+
+/* ANIMAÇÃO DE ENTRADA */
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* TÍTULOS */
+
+.title {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+
+    color: var(--dourado-claro);
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: -0.7px;
+
+    margin-bottom: 25px;
+}
+
+.title img {
+    width: 44px;
+    height: 44px;
+}
+
+h1,
+h2,
+h3,
+h4 {
+    color: var(--dourado-claro);
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+h2 {
+    font-size: 25px;
+    margin-top: 0;
+}
+
+h2 img {
+    vertical-align: middle;
+    margin-right: 5px;
+}
+
+p {
+    line-height: 1.6;
+}
+
+small,
+.aviso {
+    color: var(--texto-secundario) !important;
+}
+
+label {
+    display: block;
+    text-align: left;
+    color: var(--texto-secundario);
+    font-size: 14px;
+    font-weight: 500;
+    margin-top: 18px;
+}
+
+a {
+    color: var(--dourado-claro);
+    text-decoration: none;
+    transition: .2s;
+}
+
+a:hover {
+    color: white;
+}
+
+/* CAMPOS DE FORMULÁRIO */
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 14px 16px;
+    margin-top: 12px;
+
+    background: var(--campo);
+    color: var(--texto);
+
+    border: 1px solid var(--borda);
+    border-radius: 10px;
+
+    font-family: inherit;
+    font-size: 15px;
+
+    outline: none;
+    transition: .25s ease;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: #85858e;
+}
+
+input:hover,
+select:hover,
+textarea:hover {
+    border-color: #71613c;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--dourado);
+
+    box-shadow:
+        0 0 0 3px rgba(212, 175, 55, 0.10);
+
+    background: #161619;
+}
+
+input[readonly] {
+    background: #202024;
+    color: var(--dourado-claro);
+    cursor: default;
+}
+
+input[type="checkbox"],
+input[type="radio"] {
+    width: auto;
+    accent-color: var(--dourado);
+}
+
+select {
+    cursor: pointer;
+}
+
+select option {
+    background: #18181c;
+    color: var(--texto);
+}
+
+textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+/* BOTÕES PRINCIPAIS */
+
+button {
+    width: 100%;
+    margin-top: 20px;
+    padding: 14px 18px;
+
+    border: 1px solid transparent;
+    border-radius: 10px;
+
+    background: linear-gradient(
+        135deg,
+        #f1d78a,
+        #d4af37,
+        #b28a30
+    );
+
+    color: #14110a;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition:
+        transform .2s ease,
+        box-shadow .2s ease,
+        filter .2s ease;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.08);
+
+    box-shadow:
+        0 6px 20px rgba(212, 175, 55, 0.18);
+}
+
+button:active {
+    transform: scale(.98);
+}
+
+button:focus-visible,
+a:focus-visible {
+    outline: 2px solid var(--dourado-claro);
+    outline-offset: 3px;
+}
+
+button:disabled {
+    opacity: .45;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+/* CARDS */
+
+.card {
+    margin-top: 20px;
+    padding: 22px;
+
+    background: var(--card);
+    color: var(--texto);
+
+    border: 1px solid var(--borda);
+    border-radius: 14px;
+
+    box-shadow: 0 5px 20px rgba(0, 0, 0, .15);
+    transition: .25s;
+}
+
+.card:hover {
+    border-color: rgba(212, 175, 55, .4);
+}
+
+/* CABEÇALHOS */
+
+.cabecalho {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+
+    padding-bottom: 20px;
+    margin-bottom: 20px;
+
+    border-bottom: 1px solid var(--borda);
+}
+
+/* FILA DE PACIENTES */
+
+.container .pacientes-fila {
+    background: #111114 !important;
+    border: 1px solid #39342a !important;
+    border-radius: 15px !important;
+    padding: 20px !important;
+    margin-bottom: 25px;
+}
+
+.pacientes-fila h3 {
+    color: var(--dourado-claro) !important;
+    font-size: 19px;
+    margin: 0 0 15px;
+}
+
+.pacientes-fila h3 span {
+    color: var(--texto-secundario) !important;
+}
+
+#contador {
+    color: var(--dourado-claro) !important;
+    font-size: 21px;
+    font-weight: 700;
+}
+
+#fila-pacientes {
+    max-height: 420px;
+    overflow-y: auto;
+    padding: 5px;
+    margin-top: 15px;
+}
+
+.container .fila-item {
+    background: #202024 !important;
+    color: var(--texto) !important;
+    border: 1px solid #35353a !important;
+
+    padding: 15px !important;
+    margin-bottom: 10px;
+    border-radius: 10px !important;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+
+    transition: .2s;
+}
+
+.container .fila-item:hover {
+    background: #27272c !important;
+    border-color: #776138 !important;
+}
+
+.fila-item strong {
+    color: var(--texto);
+    font-size: 15px;
+}
+
+.fila-item small {
+    color: var(--texto-secundario) !important;
+}
+
+.container .selecionado {
+    border: 1px solid var(--dourado) !important;
+    box-shadow: 0 0 12px rgba(212, 175, 55, .1);
+}
+
+/* BOTÕES DA TRIAGEM */
+
+.acoes {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.container .acoes button,
+.container .fila-item button,
+.container .btn-abrir-tv,
+.container .btn-tv,
+.container .btn-remover {
+    width: auto !important;
+    margin: 0 !important;
+    padding: 10px 14px !important;
+    border-radius: 8px !important;
+    font-size: 13px !important;
+}
+
+.container .btn-tv {
+    background: linear-gradient(
+        135deg,
+        #f1d78a,
+        #d4af37
+    ) !important;
+
+    color: #14110a !important;
+    border: 1px solid var(--dourado) !important;
+}
+
+.container .btn-abrir-tv {
+    background: #29251b !important;
+    color: var(--dourado-claro) !important;
+    border: 1px solid #68532c !important;
+}
+
+.container .btn-remover {
+    background: #30191d !important;
+    color: #fca5a5 !important;
+    border: 1px solid #71343d !important;
+}
+
+.container .btn-remover:hover {
+    background: #492027 !important;
+    box-shadow: 0 5px 15px rgba(239, 68, 68, .1);
+}
+
+/* FORMULÁRIO DE TRIAGEM */
+
+#formulario {
+    padding: 20px;
+    background: #151518;
+    border: 1px solid var(--borda);
+    border-radius: 14px;
+}
+
+#resultado {
+    margin-top: 15px;
+    color: var(--dourado-claro);
+    font-weight: 500;
+    line-height: 1.5;
+}
+
+/* TABELAS */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+
+    background: var(--painel);
+    color: var(--texto);
+
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+thead {
+    background: #29251b;
+}
+
+th {
+    padding: 15px;
+    color: var(--dourado-claro);
+    font-size: 13px;
+    font-weight: 600;
+    text-align: left;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+}
+
+td {
+    padding: 14px;
+    border-bottom: 1px solid #303035;
+    font-size: 14px;
+}
+
+tbody tr {
+    transition: .2s;
+}
+
+tbody tr:hover {
+    background: #27272c;
+}
+
+td button {
+    width: auto;
+    margin: 3px;
+    padding: 8px 12px;
+    font-size: 13px;
+}
+
+/* ALMOXARIFADO */
+
+.stat-card,
+.stats-card,
+.stock-card {
+    background: var(--card) !important;
+    color: var(--texto) !important;
+    border: 1px solid var(--borda) !important;
+    border-radius: 14px;
+}
+
+.chip {
+    background: #252529 !important;
+    color: var(--texto-secundario) !important;
+    border: 1px solid var(--borda) !important;
+}
+
+.chip.active {
+    background: #30291a !important;
+    color: var(--dourado-claro) !important;
+    border-color: var(--dourado) !important;
+}
+
+.tab-btn-active {
+    background: var(--dourado) !important;
+    color: #14110a !important;
+}
+
+.tab-btn {
+    background: #252529 !important;
+    color: var(--texto-secundario) !important;
+}
+
+/* JANELAS E MODAIS */
+
+.modal-content {
+    background: var(--painel) !important;
+    color: var(--texto) !important;
+    border: 1px solid #54442a !important;
+    border-radius: 16px;
+}
+
+/* CORES DE CLASSIFICAÇÃO */
+
+.verde,
+.amarelo,
+.vermelho {
+    display: inline-block;
+    padding: 7px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.verde {
+    background: rgba(34, 197, 94, .13);
+    color: #86efac !important;
+    border: 1px solid rgba(34, 197, 94, .3);
+}
+
+.amarelo {
+    background: rgba(234, 179, 8, .13);
+    color: #fde047 !important;
+    border: 1px solid rgba(234, 179, 8, .3);
+}
+
+.vermelho {
+    background: rgba(239, 68, 68, .13);
+    color: #fca5a5 !important;
+    border: 1px solid rgba(239, 68, 68, .3);
+}
+
+/* BARRAS DE ROLAGEM */
+
+::-webkit-scrollbar {
+    width: 7px;
+    height: 7px;
+}
+
+::-webkit-scrollbar-track {
+    background: #111114;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #66532d;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--dourado);
+}
+
+/* SELEÇÃO DE TEXTO */
+
+::selection {
+    background: var(--dourado);
+    color: #111;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 600px) {
+
+    body {
+        padding: 15px;
+        align-items: flex-start;
+    }
+
+    .container {
+        padding: 22px;
+        border-radius: 16px;
+    }
+
+    .title {
+        font-size: 24px;
+    }
+
+    h2 {
+        font-size: 21px;
+    }
+
+    .cabecalho {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .container .fila-item {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .acoes {
+        width: 100%;
+    }
+
+    .acoes button {
+        flex: 1;
+    }
+
+    #formulario {
+        padding: 14px;
+    }
+
+    #fila-pacientes {
+        max-height: 350px;
+    }
+
+    th,
+    td {
+        padding: 10px;
+        font-size: 12px;
+    }
+
+    table {
+        display: block;
+        overflow-x: auto;
+    }
+}
+
+/* ACESSIBILIDADE */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* FIM - HOSPITAL PRO BLACK & GOLD */
+
+/* =========================================
    HOSPITAL PRO - BLACK & GOLD VIBRANT
 ========================================= */
 
