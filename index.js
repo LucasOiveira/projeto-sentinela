@@ -121,6 +121,12 @@ app.post("/triagem", (req, res) => {
   res.json(triagem);
 });
 
+// LISTAR PACIENTES
+app.get("/pacientes", (req, res) => {
+  const db = readDB();
+  res.json(db.pacientes || []);
+});
+
 // LISTAR TRIAGENS
 app.get("/triagens", (req, res) => {
   const db = readDB();
