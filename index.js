@@ -8,7 +8,13 @@ const app = express();
 app.use(express.json());
 app.use(cors());
 
-app.use(express.static(path.join(__dirname, "../frontend")));
+const FRONTEND = path.join(__dirname, "../frontend");
+
+app.use(express.static(FRONTEND));
+
+app.get("/", (req, res) => {
+  res.sendFile(path.join(FRONTEND, "index.html"));
+});
 
 const DB_FILE = path.join(__dirname, "db.json");
 
@@ -146,4 +152,8 @@ app.get("/medicacoes", (req, res) => {
 });
 
 // START
-module.exports = app;
+const PORT = process.env.PORT || 3000;
+
+app.listen(PORT, "0.0.0.0", () => {
+  console.log(`Servidor funcionando na porta ${PORT}`);
+});
