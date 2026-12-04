@@ -8,9 +8,26 @@ const app = express();
 app.use(express.json());
 app.use(cors());
 
-const FRONTEND = path.join(__dirname, "../frontend");
+const FRONTEND = __dirname;
 
-app.use(express.static(FRONTEND));
+const arquivosPublicos = [
+  "index.html",
+  "adimin.html",
+  "almoxarifado.html",
+  "atendimento.html",
+  "medicacoes.html",
+  "medico.html",
+  "triagem.html",
+  "tv.html",
+  "style.css",
+  "logo.png"
+];
+
+arquivosPublicos.forEach(arquivo => {
+  app.get("/" + arquivo, (req, res) => {
+    res.sendFile(path.join(__dirname, arquivo));
+  });
+});
 
 app.get("/", (req, res) => {
   res.sendFile(path.join(FRONTEND, "index.html"));
